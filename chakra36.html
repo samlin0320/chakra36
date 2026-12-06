@@ -1,1285 +1,745 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>身心靈檢測 — 36問脈輪共振</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36 個問題 · 走進內心的對話 | 3 分鐘測驗中心</title>
+<meta name="description" content="心理學家亞瑟·阿倫的 36 個問題。寫下你的答案，看每一題的心理層面解讀；可登入保存，並把完整題目與答案分享到 LINE、Telegram 或 Email。">
+<meta property="og:title" content="36 個問題 · 走進內心的對話">
+<meta property="og:description" content="心理學家亞瑟·阿倫的 36 個問題，寫下答案，看見真實的自己。">
+<meta property="og:url" content="https://questions.3minstest.com/chakra36.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
-  :root {
-    --bg: #0a0a14;
-    --surface: #14141f;
-    --card: #1c1c2b;
-    --accent: #c084fc;
-    --accent2: #f472b6;
-    --accent3: #60a5fa;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --border: #2d2d3f;
-    --danger: #f87171;
-    --ok: #34d399;
-
-    --c-root: #ef4444;
-    --c-sacral: #f97316;
-    --c-solar: #fbbf24;
-    --c-heart: #34d399;
-    --c-throat: #60a5fa;
-    --c-third: #818cf8;
-    --c-crown: #c084fc;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; min-height: 100vh; line-height: 1.6; }
-
-  .screen { display: none; }
-  .screen.active { display: block; }
-
-  /* ── INTRO / LOGIN ── */
-  #intro {
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 40px 24px; text-align: center;
-    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(192,132,252,0.18) 0%, transparent 70%);
-    position: relative; overflow: hidden;
-  }
-  .badge {
-    display: inline-block; padding: 4px 14px;
-    background: rgba(192,132,252,0.15);
-    border: 1px solid rgba(192,132,252,0.35);
-    border-radius: 999px; font-size: 12px; color: var(--accent);
-    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px;
-  }
-  #intro h1 {
-    font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 800;
-    background: linear-gradient(135deg, #e2e8f0 20%, var(--accent) 60%, var(--accent2) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    background-clip: text; margin-bottom: 14px;
-  }
-  #intro .subtitle { font-size: 1.02rem; color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
-  .intro-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-  .chip { padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); color: var(--muted); }
-
-  .login-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; padding: 28px; max-width: 460px; width: 100%;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-  }
-  .login-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 14px; }
-  .login-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 18px; line-height: 1.55; }
-  #gsi-btn-wrap { min-height: 44px; display: flex; justify-content: center; margin-bottom: 14px; }
-  .or-divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.78rem; margin: 14px 0; }
-  .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  .guest-input {
-    width: 100%; padding: 12px 14px; background: var(--surface);
-    border: 1.5px solid var(--border); border-radius: 10px;
-    color: var(--text); font-size: 0.95rem; outline: none; margin-bottom: 10px;
-    font-family: inherit;
-  }
-  .guest-input:focus { border-color: var(--accent); }
-  .start-btn {
-    width: 100%; padding: 14px 24px; border-radius: 12px;
-    font-size: 1rem; font-weight: 700; cursor: pointer; border: none;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff; box-shadow: 0 6px 24px rgba(192,132,252,0.35);
-    transition: all 0.2s; font-family: inherit;
-  }
-  .start-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(192,132,252,0.5); }
-  .start-btn.secondary { background: transparent; border: 1.5px solid var(--border); color: var(--muted); box-shadow: none; }
-  .start-btn.secondary:hover { color: var(--text); border-color: var(--accent); transform: none; }
-
-  /* ── MODE SELECT (intro) ── */
-  .mode-select { max-width: 460px; width: 100%; margin: 0 auto 18px; }
-  .mode-select-title { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
-  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 480px) { .mode-grid { grid-template-columns: 1fr; } }
-  .mode-card {
-    text-align: left; cursor: pointer; font-family: inherit;
-    background: var(--card); border: 1.5px solid var(--border);
-    border-radius: 14px; padding: 16px 14px; transition: all 0.2s; color: var(--text);
-  }
-  .mode-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .mode-card.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1.5px var(--accent), 0 8px 24px -10px var(--accent);
-    background: linear-gradient(135deg, rgba(192,132,252,0.14), rgba(244,114,182,0.07));
-  }
-  .mode-emoji { font-size: 1.4rem; margin-bottom: 6px; }
-  .mode-name { font-size: 0.98rem; font-weight: 800; margin-bottom: 6px; }
-  .mode-card.active .mode-name { color: var(--accent); }
-  .mode-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
-  .mode-badge {
-    display: inline-block; padding: 3px 11px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 700; border: 1px solid var(--border);
-    color: var(--accent); background: rgba(192,132,252,0.12);
-  }
-
-  /* ── MODE STATS (panel / result) ── */
-  .mode-stats { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .mode-stat-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 10px; padding: 8px 12px; font-size: 0.76rem; color: var(--muted);
-  }
-  .mode-stat-row b { color: var(--accent); font-size: 1rem; font-weight: 800; }
-  .result-stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px; margin-bottom: 28px;
-  }
-  .result-stat {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px; text-align: center;
-  }
-  .result-stat .num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
-  .result-stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-
-  /* ── APP HEADER ── */
-  .app-header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(10,10,20,0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 20px; display: flex; align-items: center; gap: 14px;
-  }
-  .app-title { font-size: 0.95rem; font-weight: 700; color: var(--text); flex: 1; }
-  .user-pill {
-    display: flex; align-items: center; gap: 8px;
-    padding: 6px 12px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 999px; font-size: 0.8rem; color: var(--muted);
-  }
-  .user-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
-  .icon-btn {
-    background: transparent; border: 1px solid var(--border); color: var(--muted);
-    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
-    font-family: inherit; transition: all 0.15s;
-  }
-  .icon-btn:hover { color: var(--text); border-color: var(--accent); }
-
-  /* ── APP LAYOUT ── */
-  #app {
-    display: grid; grid-template-columns: 320px 1fr;
-    max-width: 1280px; margin: 0 auto; padding: 24px 20px; gap: 24px;
-  }
-  @media (max-width: 900px) { #app { grid-template-columns: 1fr; } .chakra-panel { position: relative !important; top: auto !important; } }
-
-  /* ── CHAKRA PANEL ── */
-  .chakra-panel {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px;
-    position: sticky; top: 80px; height: fit-content;
-  }
-  .chakra-panel h4 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 14px; }
-  .chakra-list { display: flex; flex-direction: column-reverse; gap: 10px; }
-  .chakra-row {
-    display: flex; align-items: center; gap: 12px;
-    padding: 8px 10px; border-radius: 10px;
-    background: var(--surface); border: 1px solid transparent;
-    transition: all 0.3s;
-  }
-  .chakra-row.active { border-color: currentColor; box-shadow: 0 0 18px -4px currentColor; }
-  .chakra-orb {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, currentColor, transparent 70%);
-    background-color: currentColor;
-    position: relative; flex-shrink: 0;
-    box-shadow: 0 0 12px currentColor;
-  }
-  .chakra-orb::before, .chakra-orb::after {
-    content: ''; position: absolute; inset: -4px;
-    border-radius: 50%; border: 1.5px solid currentColor;
-    opacity: 0.45;
-  }
-  .chakra-orb::after { inset: -8px; opacity: 0.2; border-style: dashed; }
-  .chakra-row.spinning .chakra-orb::before { animation: spin var(--spin, 4s) linear infinite; }
-  .chakra-row.spinning .chakra-orb::after { animation: spin var(--spin2, 7s) linear infinite reverse; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .chakra-meta { flex: 1; min-width: 0; }
-  .chakra-name { font-size: 0.85rem; font-weight: 600; color: var(--text); display: flex; justify-content: space-between; }
-  .chakra-name .pct { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
-  .chakra-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 6px; }
-  .chakra-fill { height: 100%; background: currentColor; transition: width 0.5s ease; box-shadow: 0 0 8px currentColor; }
-
-  /* ── QUESTIONS ── */
-  .quiz-area { min-width: 0; }
-  .progress-bar-wrap { margin-bottom: 24px; }
-  .progress-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
-  .progress-track { height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width 0.4s; width: 0%; }
-
-  .question-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 18px; padding: 28px; animation: fadeUp 0.35s ease both;
-  }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  .q-chakra-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 5px 12px; border-radius: 999px; font-size: 0.78rem;
-    font-weight: 600; margin-bottom: 14px;
-  }
-  .q-chakra-badge .mini-orb { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px currentColor; }
-  .q-num { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; letter-spacing: 1px; }
-  .q-text { font-size: clamp(1.1rem, 2.5vw, 1.3rem); font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
-  .q-hint { font-size: 0.82rem; color: var(--muted); margin-bottom: 22px; }
-
-  .field-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 22px; }
-  .field {
-    background: var(--surface); border: 1.5px solid var(--border);
-    border-radius: 12px; padding: 14px 16px; transition: border-color 0.2s;
-  }
-  .field:focus-within { border-color: var(--accent); }
-  .field.valid { border-color: var(--ok); }
-  .field-label {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 0.82rem; font-weight: 600; color: var(--accent);
-    margin-bottom: 8px; letter-spacing: 0.5px;
-  }
-  .field-counter { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
-  .field-counter.ok { color: var(--ok); }
-  .field-input {
-    width: 100%; background: transparent; border: none;
-    color: var(--text); font-size: 0.95rem; resize: vertical;
-    min-height: 64px; outline: none; font-family: inherit; line-height: 1.55;
-  }
-  .field-input::placeholder { color: rgba(148,163,184,0.55); }
-
-  .q-foot {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 4px; gap: 12px; flex-wrap: wrap;
-  }
-  .q-foot-meta { font-size: 0.8rem; color: var(--muted); }
-  .q-foot-meta strong { color: var(--text); }
-  .q-nav { display: flex; gap: 10px; }
-  .nav-btn {
-    padding: 11px 22px; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
-    cursor: pointer; border: 1.5px solid var(--border); color: var(--muted);
-    background: transparent; transition: all 0.2s; font-family: inherit;
-  }
-  .nav-btn:hover:not(:disabled) { border-color: var(--text); color: var(--text); }
-  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-  .nav-btn.primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-color: transparent; color: #fff;
-    box-shadow: 0 4px 14px rgba(192,132,252,0.3);
-  }
-  .nav-btn.primary:hover:not(:disabled) { transform: translateY(-1px); }
-
-  /* ── RESULT ── */
-  #result { padding: 24px 20px 60px; max-width: 900px; margin: 0 auto; }
-  .result-hero {
-    background: linear-gradient(135deg, rgba(192,132,252,0.12), rgba(244,114,182,0.08));
-    border: 1px solid rgba(192,132,252,0.3);
-    border-radius: 20px; padding: 36px; text-align: center; margin-bottom: 28px;
-  }
-  .result-hero h2 {
-    font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 10px;
-    background: linear-gradient(135deg, #e2e8f0, var(--accent));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .result-hero p { color: var(--muted); }
-
-  .chakra-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px; margin-bottom: 28px;
-  }
-  .chakra-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px; position: relative; overflow: hidden;
-  }
-  .chakra-card::before {
-    content: ''; position: absolute; top: 0; right: 0; width: 80px; height: 80px;
-    background: radial-gradient(circle, currentColor, transparent 70%);
-    opacity: 0.15; filter: blur(10px);
-  }
-  .chakra-card-name { font-size: 0.95rem; font-weight: 700; color: currentColor; margin-bottom: 4px; }
-  .chakra-card-cn { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
-  .chakra-card-pct { font-size: 1.6rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
-  .chakra-card-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
-  .chakra-card-bar-fill { height: 100%; background: currentColor; box-shadow: 0 0 6px currentColor; }
-  .chakra-card-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
-
-  .answers-block {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px; margin-bottom: 20px;
-  }
-  .answers-block h3 { font-size: 1rem; margin-bottom: 14px; color: var(--text); }
-  .answer-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
-  .answer-item:last-child { border-bottom: none; }
-  .answer-q { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
-  .answer-field { font-size: 0.85rem; color: var(--text); margin: 4px 0; padding-left: 12px; border-left: 2px solid var(--border); }
-  .answer-field b { color: var(--accent); margin-right: 6px; font-weight: 600; }
-
-  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .result-actions .nav-btn { padding: 12px 24px; }
-
-  /* ── SHARE / EXPORT ── */
-  .share-block {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px; margin-bottom: 20px;
-  }
-  .share-block h3 { font-size: 1rem; margin-bottom: 14px; color: var(--text); }
-  .share-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 10px;
-  }
-  .share-btn {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface);
-    color: var(--text); font-size: 0.88rem; font-weight: 600;
-    cursor: pointer; font-family: inherit; transition: all 0.2s;
-    text-decoration: none;
-  }
-  .share-btn:hover { border-color: currentColor; transform: translateY(-2px); box-shadow: 0 6px 18px -6px currentColor; }
-  .share-icon {
-    width: 28px; height: 28px; border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    background: currentColor; color: #fff; font-size: 0.78rem; font-weight: 800;
-    flex-shrink: 0;
-  }
-  .share-btn .share-icon svg { width: 16px; height: 16px; }
-  .share-btn span.txt { flex: 1; color: var(--text); }
-  .share-btn[data-platform="md"]      { color: #94a3b8; }
-  .share-btn[data-platform="pdf"]     { color: #f87171; }
-  .share-btn[data-platform="json"]    { color: #c084fc; }
-  .share-btn[data-platform="email"]   { color: #60a5fa; }
-  .share-btn[data-platform="telegram"]{ color: #29b6f6; }
-  .share-btn[data-platform="line"]    { color: #06c755; }
-  .share-btn[data-platform="whatsapp"]{ color: #25d366; }
-  .share-btn[data-platform="imessage"]{ color: #34d399; }
-  .share-btn[data-platform="copy"]    { color: #fbbf24; }
-
-  /* ── CHANNEL FOOTER / HEADER LINK ── */
-  .channel-link {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 12px; border-radius: 999px;
-    background: rgba(41,182,246,0.12);
-    border: 1px solid rgba(41,182,246,0.4);
-    color: #29b6f6; text-decoration: none;
-    font-size: 0.78rem; font-weight: 600; transition: all 0.15s;
-  }
-  .channel-link:hover { background: rgba(41,182,246,0.2); transform: translateY(-1px); }
-  .site-footer {
-    text-align: center; padding: 28px 16px 18px; color: var(--muted);
-    font-size: 0.82rem; line-height: 1.7;
-  }
-  .site-footer a { color: var(--accent); text-decoration: none; }
-  .site-footer a:hover { text-decoration: underline; }
-
-  /* ── CHANNEL POSTS ── */
-  #channel {
-    min-height: 100vh; padding: 40px 20px 80px;
-    max-width: 1100px; margin: 0 auto;
-  }
-  .ch-hero {
-    text-align: center; margin-bottom: 36px;
-    padding: 36px 24px; border-radius: 20px;
-    background: linear-gradient(135deg, rgba(41,182,246,0.12), rgba(192,132,252,0.08));
-    border: 1px solid rgba(41,182,246,0.3);
-  }
-  .ch-hero h2 {
-    font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 8px;
-    background: linear-gradient(135deg, #29b6f6, var(--accent));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  .ch-hero p { color: var(--muted); font-size: 0.95rem; }
-  .ch-hero .channel-link { margin-top: 14px; }
-  .ch-cat-tabs {
-    display: flex; gap: 8px; flex-wrap: wrap;
-    margin-bottom: 22px; justify-content: center;
-  }
-  .ch-tab {
-    padding: 7px 16px; border-radius: 999px;
-    border: 1px solid var(--border); background: var(--card);
-    color: var(--muted); font-size: 0.82rem; font-weight: 600;
-    cursor: pointer; font-family: inherit; transition: all 0.15s;
-  }
-  .ch-tab.active { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; }
-  .ch-tab:hover { color: var(--text); }
-  .ch-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
-  }
-  .ch-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 18px; cursor: pointer;
-    transition: all 0.2s; text-decoration: none; color: inherit;
-    display: flex; flex-direction: column;
-    position: relative; overflow: hidden;
-  }
-  .ch-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--accent-c, var(--accent));
-    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
-  }
-  .ch-card:hover { border-color: var(--accent-c, var(--accent)); transform: translateY(-3px); box-shadow: 0 12px 28px -10px var(--accent-c, var(--accent)); }
-  .ch-card:hover::before { transform: scaleX(1); }
-  .ch-meta {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 0.72rem; color: var(--muted); margin-bottom: 10px;
-  }
-  .ch-meta .ch-cat-pill {
-    padding: 2px 8px; border-radius: 999px;
-    background: var(--accent-c-bg, rgba(192,132,252,0.15));
-    color: var(--accent-c, var(--accent)); font-weight: 700;
-    font-size: 0.7rem; letter-spacing: 0.5px;
-  }
-  .ch-card h4 { font-size: 1.02rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; color: var(--text); }
-  .ch-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; flex: 1; }
-  .ch-card-foot {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-top: 12px; font-size: 0.78rem;
-  }
-  .ch-card-foot .read { color: var(--accent-c, var(--accent)); font-weight: 600; }
-  .ch-back {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 16px; margin-bottom: 18px;
-    background: transparent; border: 1px solid var(--border); color: var(--muted);
-    border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 0.85rem;
-  }
-  .ch-back:hover { color: var(--text); border-color: var(--accent); }
-
-  /* ── PRINT (PDF) ── */
-  @media print {
-    body { background: #fff !important; color: #111 !important; }
-    .app-header, .chakra-panel, #intro, #app-screen, .progress-bar-wrap,
-    .result-actions, .share-block, .site-footer, .toast { display: none !important; }
-    #result.screen { display: block !important; }
-    .result-hero, .answers-block, .chakra-card {
-      background: #fff !important; border: 1px solid #ddd !important; color: #111 !important;
-      page-break-inside: avoid;
-    }
-    .result-hero h2, .chakra-card-pct, .answer-q, .answer-field, .answer-field b,
-    .chakra-card-name, .chakra-card-cn, .chakra-card-desc, .answers-block h3 {
-      color: #111 !important; -webkit-text-fill-color: #111 !important; background: none !important;
-    }
-    .answer-field { border-left: 2px solid #999 !important; }
-    .chakra-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; }
-  }
-
-  /* ── TOAST ── */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
-    background: var(--card); border: 1px solid var(--accent); color: var(--text);
-    padding: 12px 20px; border-radius: 10px; font-size: 0.88rem;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.4); z-index: 1000; opacity: 0;
-    transition: all 0.3s;
-  }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+:root{--bg:#0f1024;--bg2:#161838;--card:#1c1f45;--line:#2c2f5e;--ink:#eef0ff;--mute:#a3a8d4;--gold:#f5c96b;--c:#f5c96b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+button,.btn{font:500 16px "Noto Sans TC",sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pri{background:var(--gold);border-color:var(--gold);color:#1a1530;font-weight:700}
+.pri:hover{filter:brightness(1.06)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea{font:16px/1.6 "Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.top .brand{font:700 17px "Noto Serif TC",serif;color:var(--ink);text-decoration:none;flex:1}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.who img{width:28px;height:28px;border-radius:50%}
+.screen{display:none}.screen.on{display:block}
+.note{font-size:14px;color:var(--mute)}
+/* 首頁 */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding:28px 0 40px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 24px}
+.g36{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:420px;margin-inline:auto}
+.g36 i{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font:500 15px "Noto Serif TC",serif;font-style:normal;border:1px solid var(--line);color:var(--mute);background:var(--bg2);transition:all .4s}
+.g36 i.on{background:color-mix(in srgb,var(--gold) 22%,var(--bg2));border-color:var(--gold);color:var(--ink);box-shadow:0 0 14px -4px var(--gold)}
+.g36 i.cur{outline:2px solid var(--gold);outline-offset:2px}
+.mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mini button{min-height:34px;padding:0;border-radius:8px;font-size:13px;color:var(--mute)}
+.mini button.on{background:color-mix(in srgb,var(--gold) 22%,var(--bg2));border-color:var(--gold);color:var(--ink)}
+.mini button.cur{outline:2px solid var(--gold);outline-offset:1px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px;max-width:560px}
+.mode{text-align:left;display:block;padding:14px 16px;border-radius:14px;min-height:0}
+.mode.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--bg2))}
+.mode b{display:block;font-size:17px;margin-bottom:2px}.mode small{color:var(--mute);font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.login{margin-top:26px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);max-width:560px}
+.login h3{font-size:18px;margin-bottom:6px}
+#gsi{min-height:44px;margin-top:10px}
+.band{padding:34px 0;border-top:1px solid var(--line)}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.post{display:block;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg2)}
+.post small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+/* 作答 */
+.quiz{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:10px 0 40px}
+.side{position:sticky;top:12px;align-self:start;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg2)}
+.crow{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.crow i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.crow.cur{color:var(--gold)}
+.meter{grid-column:2/4;height:4px;border-radius:4px;background:#ffffff14;overflow:hidden}.meter div{height:100%;background:var(--c)}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.track{height:6px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-bottom:18px}.track div{height:100%;background:var(--gold);transition:width .3s}
+.qcard{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background:var(--card)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:99px;padding:2px 12px;margin-bottom:12px}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.qn{font-size:14px;color:var(--mute)}
+.qt{font:500 clamp(21px,2.4vw,26px)/1.45 "Noto Serif TC",serif;margin:4px 0 8px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
+.f label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:4px}
+.f label .ok{color:var(--heart)}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:20px}
+.saved{font-size:14px;color:var(--mute)}
+/* 結果 */
+.res-head{padding:26px 0 10px}
+.res-head h1{font-size:clamp(30px,4.4vw,46px);margin-bottom:8px}
+.bars{display:grid;gap:10px;margin:22px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.bar .lbl{font-size:15px}.bar .lbl small{display:block;color:var(--mute);font-size:13px}
+.bar .t{height:16px;border-radius:9px;background:#ffffff12;overflow:hidden}.bar .t div{height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,transparent),var(--c));box-shadow:0 0 12px var(--c)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg2)}.stat b{display:block;font:700 26px "Noto Serif TC",serif;color:var(--gold)}.stat span{font-size:14px;color:var(--mute)}
+.share{margin:30px 0;padding:22px;border-radius:18px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 7%,var(--bg2))}
+.share h2{font-size:24px;margin-bottom:6px}
+.share .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:14px 0}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chan .btn{justify-content:flex-start}
+.chan .ic{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;font-size:12px;font-weight:700;color:#fff;flex:none}
+.linkbox{font-size:14px;word-break:break-all;color:var(--mute);margin-top:10px}
+.qa{border-top:1px solid var(--line);padding:16px 0}
+.qa h3{font:500 17px/1.5 "Noto Serif TC",serif;margin-bottom:8px}.qa h3 small{color:var(--c);font:500 13px "Noto Sans TC",sans-serif;margin-left:6px}
+.qa p{margin:4px 0;white-space:pre-wrap}.qa p b{color:var(--mute);font-weight:500;margin-right:8px}
+.qa .ext{margin-top:8px;padding:10px 14px;border-left:3px solid var(--c);background:#ffffff08;border-radius:0 10px 10px 0;font-size:15px}
+.ana{margin:28px 0;padding:22px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.ana h2{font-size:24px;margin-bottom:10px}
+[hidden]{display:none!important}
+.imp{margin-top:18px;padding:18px;border:1px solid var(--gold);border-radius:16px;background:var(--bg2);max-width:560px}
+.imp h3{font-size:18px;margin-bottom:4px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.tabs button[aria-selected="true"]{border-color:var(--gold);color:var(--gold)}
+.imp code{color:var(--gold)}
+.impres{margin-top:12px;font-size:15px}.impres ul{margin:6px 0;padding-left:1.2em;max-height:220px;overflow:auto}.impres li{margin:2px 0}
+.sum{list-style:none;margin:0;padding:0}
+.sum li{border-top:1px solid var(--line);padding:12px 0}
+.sum .sq{font-weight:500;line-height:1.6}.sum .sq span{color:var(--gold);margin-right:8px}
+.sum .sa{margin:6px 0;white-space:pre-wrap}.sum .sa b{color:var(--mute);font-weight:500;margin-right:8px}
+.sum .si{color:var(--mute);font-size:15px}
+.ana .ch{border-top:1px solid var(--line);padding:12px 0}.ana .ch h3{font-size:18px;color:var(--c)}
+.todo{color:#f0a86b;font-size:14px}
+.recs{display:grid;gap:10px;margin:18px 0}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.rec .acts{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:16px;z-index:8}.modal.on{display:grid}
+.modal>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:420px;width:100%}
+footer{padding:30px 0 10px;color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.g36{max-width:360px;gap:8px}
+.quiz{grid-template-columns:minmax(0,1fr)}.side{position:static;order:2}}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:5.5em minmax(0,1fr) 3em}.share .row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,.share,.cta,.qnav,footer,#pv-counter,.no-print{display:none!important}body{background:#fff;color:#000}.qa p b,.note{color:#444}.bar .t{border:1px solid #999}}
 </style>
 </head>
 <body>
+<div class="wrap">
+<header class="top"><a class="brand" href="https://questions.3minstest.com/">3 分鐘測驗中心</a><div class="who" id="who"></div></header>
 
-<!-- ════════════ INTRO / LOGIN ════════════ -->
-<section id="intro" class="screen active">
-  <div class="badge">CHAKRA × 36 QUESTIONS</div>
-  <h1>身心靈檢測 · 36問脈輪共振</h1>
-  <p class="subtitle">
-    心理學家亞瑟·阿倫的36問，搭配 5W1H 深度展開。<br>
-    每一題的回答，將共振對應的脈輪——讓你看見自己內在能量的流動。
-  </p>
-  <div class="intro-chips">
-    <span class="chip">7 脈輪</span>
-    <span class="chip">36 提問</span>
-    <span class="chip">5W1H 深掘</span>
-    <span class="chip">一般版 / 進階版</span>
+<!-- 首頁 -->
+<section class="screen on" id="s-home">
+ <div class="hero">
+  <div>
+   <h1>36 個問題</h1>
+   <p class="lead">心理學家亞瑟·阿倫設計的 36 個問題，一題一題走進內心。寫下你真實的答案，看每一題的心理層面解讀，再把完整的題目和答案分享給重要的人。</p>
+   <div class="cta"><button class="pri" id="start">開始作答</button><button id="resume" hidden>繼續上次的作答</button><button id="impOpen">匯入已有的答案</button><button id="myrecs" hidden>我的紀錄</button></div>
+   <div class="imp" id="impBox" hidden>
+    <h3>匯入已有的答案</h3>
+    <div class="tabs" role="tablist"><button role="tab" data-t="link" aria-selected="true">1. 貼上連結</button><button role="tab" data-t="text" aria-selected="false">2. 貼上資料</button></div>
+    <div id="impLink"><p class="note" style="margin:0 0 8px">貼上別人分享給你、或你自己之前分享的結果網址（網址裡有 <code>#s=</code> 或 <code>#d=</code>），把那份答案帶入測驗。</p><input id="impUrl" inputmode="url" placeholder="https://questions.3minstest.com/chakra36.html#s=…" aria-label="分享連結"></div>
+    <div id="impText" hidden><p class="note" style="margin:0 0 8px">貼上答案文字，系統會依題號自動帶入。可以貼分享出來的全文，或自己整理的格式，例如：<br>Q1 我會選爸爸<br>2. 不想出名，因為想保有自由<br>Q5<br>一個人 WHEN：昨天洗澡時</p><textarea id="impTxt" style="min-height:200px" aria-label="答案文字" placeholder="Q1. 如果你能在全世界任選一個人…&#10;WHO：…&#10;WHY：…&#10;Q2 …"></textarea></div>
+    <div class="cta" style="margin-top:12px"><button class="pri" id="impGo">辨識內容</button><button id="impClose">關閉</button></div>
+    <div id="impOut" role="status"></div>
+   </div>
+   <div class="login" id="loginBox">
+    <h3>登入後保存你的作答</h3>
+    <p class="note" style="margin:0">不登入也能作答，答案只存在這台裝置。用 Google 登入後，答案會存到你的帳號，換手機或電腦都能接著寫、隨時回來看。</p>
+    <div id="gsi"></div><p class="note" id="loginMsg" style="margin:6px 0 0"></p>
+   </div>
   </div>
-  <a class="channel-link" href="https://t.me/sam00may" target="_blank" rel="noopener" style="margin-bottom:14px;">
-    📡 加入頻道 · t.me/sam00may
-  </a>
-  <button class="start-btn secondary" id="btn-view-channel" style="margin-top:8px;max-width:320px;">
-    📚 瀏覽頻道精選文章 →
-  </button>
-
-  <div class="mode-select" id="mode-select">
-    <div class="mode-select-title">① 選擇測驗版本</div>
-    <div class="mode-grid">
-      <button type="button" class="mode-card active" data-mode="basic" id="mode-basic">
-        <div class="mode-emoji">🌿</div>
-        <div class="mode-name">一般版</div>
-        <div class="mode-desc">不限字數，自由書寫。想寫多少都可以，有填就算數。</div>
-      </button>
-      <button type="button" class="mode-card" data-mode="advanced" id="mode-advanced">
-        <div class="mode-emoji">🔮</div>
-        <div class="mode-name">進階版</div>
-        <div class="mode-desc">每格 ≥ 5 字才算「正向回答 YES」，並統計「雙格共振」總題數。</div>
-      </button>
-    </div>
-  </div>
-
-  <div class="login-card">
-    <h3>② 開始之前 · 登入紀錄</h3>
-    <p class="login-hint">使用 Gmail 登入後，答案會以你的 email 為索引保存在本機（localStorage），方便日後回顧或繼續。</p>
-    <div id="gsi-btn-wrap"></div>
-    <div id="gsi-warn" style="font-size:0.75rem;color:var(--muted);margin-bottom:8px;display:none;">
-      ⚠️ 尚未設定 Google Client ID，請使用訪客模式
-    </div>
-    <div id="origin-debug" style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;padding:8px 10px;background:var(--surface);border:1px dashed var(--border);border-radius:8px;font-family:'Courier New',monospace;text-align:left;line-height:1.5;"></div>
-    <div class="or-divider">或</div>
-    <input id="guest-email" class="guest-input" type="email" placeholder="輸入 email（訪客模式）">
-    <input id="guest-name" class="guest-input" type="text" placeholder="暱稱（選填）">
-    <button class="start-btn" id="guest-start">以訪客身份開始</button>
-  </div>
+  <div class="g36" id="g36" aria-hidden="true"></div>
+ </div>
+ <div class="band">
+  <h2 style="font-size:24px">頻道精選</h2>
+  <p class="note" style="margin:4px 0 0">更多身心靈、健康與 AI 工具內容，在 Telegram 頻道 <a href="https://t.me/sam00may" target="_blank" rel="noopener">t.me/sam00may</a>。</p>
+  <div class="posts" id="posts"></div>
+ </div>
 </section>
 
-<!-- ════════════ CHANNEL POSTS ════════════ -->
-<section id="channel" class="screen">
-  <button class="ch-back" id="btn-channel-back">← 返回</button>
-  <div class="ch-hero">
-    <div class="badge">CHANNEL · t.me/sam00may</div>
-    <h2>📡 身、心、靈平衡 · 頻道精選文章</h2>
-    <p>由 sam00may 整理發佈，72 訂閱者　·　涵蓋靈性、健康、AI 工具三大主題</p>
-    <a class="channel-link" href="https://t.me/sam00may" target="_blank" rel="noopener">前往原頻道訂閱 →</a>
+<!-- 作答 -->
+<section class="screen" id="s-quiz">
+ <div class="quiz">
+  <aside class="side"><div class="note" style="margin-bottom:8px">作答進度（點數字可跳題）</div><div class="mini" id="side"></div><p class="note" id="modeNote" style="margin:10px 0 0"></p></aside>
+  <div>
+   <div class="prog"><span id="progT"></span><span id="progP"></span></div>
+   <div class="track"><div id="progF"></div></div>
+   <div id="qhost"></div>
   </div>
-  <div class="ch-cat-tabs" id="ch-tabs"></div>
-  <div class="ch-grid" id="ch-grid"></div>
-  <footer class="site-footer" style="margin-top:40px;">
-    所有文章原始貼文於 <a href="https://t.me/sam00may" target="_blank">t.me/sam00may</a>
-  </footer>
+ </div>
 </section>
 
-<!-- ════════════ MAIN APP ════════════ -->
-<section id="app-screen" class="screen">
-  <header class="app-header">
-    <span class="app-title">身心靈檢測 · 36問</span>
-    <span class="mode-badge" id="mode-badge">—</span>
-    <a class="channel-link" href="https://t.me/sam00may" target="_blank" rel="noopener">📡 t.me/sam00may</a>
-    <span class="user-pill"><span class="dot"></span><span id="user-label">—</span></span>
-    <button class="icon-btn" id="btn-logout">登出</button>
-  </header>
-
-  <main id="app">
-    <!-- Chakra panel -->
-    <aside class="chakra-panel">
-      <h4>脈輪共振 · 即時</h4>
-      <div class="chakra-list" id="chakra-list"></div>
-      <div class="mode-stats" id="mode-stats"></div>
-      <div style="margin-top:14px;font-size:0.72rem;color:var(--muted);line-height:1.5;">
-        每題回答 1 個欄位 → 慢轉<br>
-        回答 2+ 欄位 → 快轉（共振增強）
-      </div>
-    </aside>
-
-    <!-- Quiz area -->
-    <section class="quiz-area">
-      <div class="progress-bar-wrap">
-        <div class="progress-meta">
-          <span id="progress-text">第 1 / 36 題</span>
-          <span id="progress-pct">0%</span>
-        </div>
-        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-      </div>
-
-      <div id="question-host"></div>
-    </section>
-  </main>
+<!-- 結果（自己的或別人分享的） -->
+<section class="screen" id="s-result">
+ <div class="res-head"><h1 id="rTitle"></h1><p class="note" id="rSub" style="margin:0"></p></div>
+ <div class="stats" id="rStats"></div>
+ <div class="bars" id="rBars"></div>
+ <div id="rShare"></div>
+ <div id="rAna"></div>
+ <h2 style="font-size:24px;margin-top:30px">36 題完整題目與答案</h2>
+ <div id="rQA"></div>
+ <div class="cta no-print" id="rActs" style="margin-top:24px"></div>
 </section>
 
-<!-- ════════════ RESULT ════════════ -->
-<section id="result" class="screen">
-  <div class="result-hero">
-    <h2 id="result-title">36問完成 · 你的脈輪能量圖譜</h2>
-    <p id="result-sub">以下是你 7 脈輪的共振強度。</p>
-  </div>
-  <div class="result-stats" id="result-stats"></div>
-  <div class="chakra-grid" id="chakra-grid"></div>
-  <div class="answers-block">
-    <h3>📜 你的 36 題回答</h3>
-    <div id="answers-list"></div>
-  </div>
-
-  <div class="share-block">
-    <h3>💾 儲存 / 分享</h3>
-    <div class="share-grid">
-      <button class="share-btn" data-platform="md" id="btn-md"><span class="share-icon">MD</span><span class="txt">Markdown 檔</span></button>
-      <button class="share-btn" data-platform="pdf" id="btn-pdf"><span class="share-icon">PDF</span><span class="txt">列印 / 存 PDF</span></button>
-      <button class="share-btn" data-platform="json" id="btn-json"><span class="share-icon">{}</span><span class="txt">JSON 備份</span></button>
-      <button class="share-btn" data-platform="copy" id="btn-copy"><span class="share-icon">📋</span><span class="txt">複製到剪貼簿</span></button>
-      <a class="share-btn" data-platform="email" id="btn-email" target="_blank"><span class="share-icon">@</span><span class="txt">Email</span></a>
-      <a class="share-btn" data-platform="telegram" id="btn-tg" target="_blank"><span class="share-icon">TG</span><span class="txt">Telegram</span></a>
-      <a class="share-btn" data-platform="line" id="btn-line" target="_blank"><span class="share-icon">L</span><span class="txt">LINE</span></a>
-      <a class="share-btn" data-platform="whatsapp" id="btn-wa" target="_blank"><span class="share-icon">W</span><span class="txt">WhatsApp</span></a>
-      <a class="share-btn" data-platform="imessage" id="btn-im" target="_blank"><span class="share-icon">iM</span><span class="txt">iMessage / SMS</span></a>
-    </div>
-    <div style="margin-top:14px;font-size:0.78rem;color:var(--muted);line-height:1.6;">
-      📡 全部內容由 <a href="https://t.me/sam00may" target="_blank" style="color:#29b6f6;">t.me/sam00may</a> 製作分享 · 分享時會自動附上頻道連結
-    </div>
-  </div>
-
-  <div class="result-actions">
-    <button class="nav-btn primary" id="btn-restart">重新作答</button>
-    <button class="nav-btn" id="btn-back-app">回到測驗</button>
-  </div>
-
-  <footer class="site-footer">
-    身心靈檢測 · 36問脈輪共振　·　© <span id="year"></span><br>
-    📡 訂閱頻道取得更多測驗：<a href="https://t.me/sam00may" target="_blank">t.me/sam00may</a>
-  </footer>
+<!-- 我的紀錄 -->
+<section class="screen" id="s-recs">
+ <h1 style="font-size:clamp(28px,4vw,40px);margin:20px 0 6px">我的紀錄</h1>
+ <p class="note" id="recsNote" style="margin:0"></p>
+ <div class="recs" id="recs"></div>
+ <div class="cta"><button class="pri" id="recNew">再做一次</button><button id="recHome">回首頁</button></div>
 </section>
 
-<div class="toast" id="toast"></div>
+<footer>36 個問題 · 3 分鐘測驗中心 · 更多內容請訂閱 <a href="https://t.me/sam00may" target="_blank" rel="noopener">t.me/sam00may</a></footer>
+</div>
+<div class="modal" id="modal"><div><p id="mText" style="margin-top:0"></p><div class="cta"><button class="pri" id="mOk">確定</button><button id="mNo">取消</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ══════════════════════════════════════════════════════════════
-   CONFIG — 想接 Google Sign-In 請填入你的 OAuth Client ID
-   建立步驟：https://console.cloud.google.com/apis/credentials
-   →「Create Credentials → OAuth client ID → Web application」
-   → Authorized JS origins 加入：
-        http://localhost  以及  file://  以及  你的網址
-   ══════════════════════════════════════════════════════════════ */
+{
+/* ───────── 設定 ───────── */
 const GOOGLE_CLIENT_ID = "527208434591-85l5bgsuas2id7nkle8qrjeh5a8d4gbb.apps.googleusercontent.com";
+const API = "https://counter.3minstest.com";          // 登入保存與分享短網址；連不上時自動改用本機保存與長連結
+const PAGE_URL = "https://questions.3minstest.com/chakra36.html";
 
-/* ── 頻道精選文章（資料來自 t.me/sam00may） ── */
-const CHANNEL_POSTS = [
-  { id:67, cat:'spirit',  title:'8月8日獅子門戶全解析',          excerpt:'解析 Lion\'s Gate 能量、DNA 啟動、天狼星對位帶來的靈性揚升。' },
-  { id:69, cat:'spirit',  title:'農曆七月「鬼月」謊言真相',       excerpt:'考究農曆七月被污名化的源頭——明朝朱元璋與背後負面外星勢力的操作。' },
-  { id:84, cat:'spirit',  title:'2026 占星預測：黃金與白銀',      excerpt:'西方占星與印度吠陀占星的交會點預示全球轉型，6/30 前防禦性資產配置建議。' },
-  { id:85, cat:'spirit',  title:'占星骰子（Astrology Dice）',     excerpt:'三顆骰子代表行星、星座、宮位——快速取得當下宇宙訊息的工具。' },
-  { id:77, cat:'spirit',  title:'李嗣涔博士｜氣、撓場、同類療法',  excerpt:'中醫「氣」與道家「炁」的差異、撓場理論、順勢療法的「X 訊息場」機制。' },
 
-  { id:66, cat:'health',  title:'22 歲後必學的三件事 ft. 大人學',  excerpt:'職涯選擇、賺錢能力、人際關係——成年後最關鍵的三項生存技能。' },
-  { id:70, cat:'health',  title:'阿茲海默症預防｜曾醫師三大超食物', excerpt:'雞蛋、咖啡、綠茶；MIND 飲食法降低 53% 失智風險，五大危險因子。' },
-  { id:71, cat:'health',  title:'黴菌毒素全攻略',                  excerpt:'環境排毒、徽菌毒素中毒症狀（疲倦、認知功能異常）的辨識與對策。' },
-  { id:73, cat:'health',  title:'習慣養成的科學三原則',            excerpt:'行動先於動機、習慣堆疊（Habit Stacking）、環境推力——讓改變變簡單。' },
-  { id:76, cat:'health',  title:'帕金森氏症｜不只是手抖',          excerpt:'黑質退化導致多巴胺不足；早期非顫抖型徵兆，及早介入的關鍵。' },
-
-  { id:68, cat:'ai',      title:'NotebookLM 教學｜把 YT 變 Podcast', excerpt:'Google AI 工具：把 YouTube 影片轉成雙人對談 Podcast，組織研究資料。' },
-  { id:72, cat:'ai',      title:'Google Gemini 3 · 15 種免費應用',  excerpt:'內容創作、網頁開發、即時導引——Gemini 3 的 15 個免費功能完整盤點。' },
-  { id:74, cat:'ai',      title:'訂閱省錢攻略｜Perplexity & Monica', excerpt:'PayPal 領取免費 Perplexity Pro 一年；Monica AI 取代 ChatGPT 省 NT$3,200。' },
-  { id:75, cat:'ai',      title:'免費申請 Google Gemini Pro',       excerpt:'虛擬信用卡解法、驗證關卡破解，零成本啟用 Gemini Pro。' },
-  { id:81, cat:'ai',      title:'Google AI 免費技巧大全',          excerpt:'Deep Research、Canvas 資料視覺化、Nano Banana 圖像角色一致性。' },
-  { id:82, cat:'ai',      title:'Google AI 18 招｜Build & NotebookLM', excerpt:'用 Build 功能開發 App，用 NotebookLM 把文章變 Podcast 的完整流程。' },
-  { id:78, cat:'ai',      title:'十大下載工具比較',                 excerpt:'IDM、NDM、FDM、qBittorrent——多協定下載工具的功能比較表。' },
-  { id:80, cat:'ai',      title:'Aria2 系列下載器教學',             excerpt:'Motrix、uGet、Transmission 跨平台下載管理器，搭配 Aria2 的設定。' },
-  { id:79, cat:'ai',      title:'Gmail 帳號名稱可以改了',           excerpt:'Google 開放每年一次帳號變更，一生最多三次——使用條件與注意事項。' },
-  { id:86, cat:'ai',      title:'Typeless 語音輸入｜AI 自動清理',   excerpt:'AI 語音轉文字自動移除贅字，支援即時翻譯、自訂辭典。' },
-];
-
-const CHANNEL_CATS = [
-  { key:'all',    label:'全部',     emoji:'📚', color:'#c084fc' },
-  { key:'spirit', label:'靈性／占星', emoji:'🔮', color:'#818cf8' },
-  { key:'health', label:'身心健康',   emoji:'🌿', color:'#34d399' },
-  { key:'ai',     label:'AI 工具',    emoji:'🤖', color:'#60a5fa' },
-];
-
-/* ── 7 脈輪 ── */
-const CHAKRAS = {
-  root:   { en: 'Root',         cn: '海底輪',     color: 'var(--c-root)',   theme: '#ef4444', desc: '安全感、家庭、生存基礎' },
-  sacral: { en: 'Sacral',       cn: '臍輪',       color: 'var(--c-sacral)', theme: '#f97316', desc: '慾望、夢想、創造力' },
-  solar:  { en: 'Solar Plexus', cn: '太陽神經叢', color: 'var(--c-solar)',  theme: '#fbbf24', desc: '自信、成就、自我意志' },
-  heart:  { en: 'Heart',        cn: '心輪',       color: 'var(--c-heart)',  theme: '#34d399', desc: '愛、友情、慈悲' },
-  throat: { en: 'Throat',       cn: '喉輪',       color: 'var(--c-throat)', theme: '#60a5fa', desc: '表達、溝通、真實' },
-  third:  { en: 'Third Eye',    cn: '眉心輪',     color: 'var(--c-third)',  theme: '#818cf8', desc: '直覺、洞察、想像' },
-  crown:  { en: 'Crown',        cn: '頂輪',       color: 'var(--c-crown)',  theme: '#c084fc', desc: '靈性、連結、超越' }
-};
-const CHAKRA_ORDER = ['root', 'sacral', 'solar', 'heart', 'throat', 'third', 'crown'];
-
-/* ── 36 題 + 5W1H 子欄位 + 對應脈輪 ── */
 const QUESTIONS = [
-  { n:1,  chakra:'crown',  text:'如果你能在全世界任選一個人和你共進晚餐，他/她/祂 一定會赴約，你會選誰？', hint:'who? why?', fields:[ ['WHO','你會選誰？'], ['WHY','為什麼是這個人？'] ] },
-  { n:2,  chakra:'throat', text:'你想出名嗎？你希望以什麼樣的方式成名？', hint:'when? how? what?', fields:[ ['想不想','說明你想或不想成名'], ['WHY','為什麼想/不想'], ['HOW','以什麼方式成名'] ] },
-  { n:3,  chakra:'throat', text:'打電話之前你會先排練一下要說什麼嗎？為什麼？', fields:[ ['會不會','會或不會的具體情況'], ['WHY','為什麼會/不會'] ] },
-  { n:4,  chakra:'third',  text:'對你來說，「完美」的一天是什麼樣的？', hint:'what? why?', fields:[ ['WHAT','完美一天的樣子'], ['WHY','為什麼這樣是完美'] ] },
-  { n:5,  chakra:'throat', text:'上一次一個人唱歌是什麼時候？和別人一起唱又是什麼時候？', hint:'who? when? where? how?', fields:[ ['一個人 WHEN','一個人唱歌的時間/情境'], ['一起唱 WHEN','和別人一起唱的時間/情境'] ] },
-  { n:6,  chakra:'root',   text:'活到90歲，最後60年想保持30歲的身體狀態還是心理狀態？只能選一個。', hint:'why?', fields:[ ['身體狀態','選身體狀態的想法'], ['心理狀態','選心理狀態的想法'], ['WHY','為什麼最終這樣選'] ] },
-  { n:7,  chakra:'crown',  text:'你內心能預感自己何時會離世嗎？想活到幾歲？', hint:'how? why?', fields:[ ['HOW OLD','你想活到幾歲'], ['WHY','為什麼是這個歲數'] ] },
-  { n:8,  chakra:'heart',  text:'列出 3 個你和對方（未來伴侶）在外表上的共同特徵。', fields:[ ['特徵 1','第一個共同特徵'], ['特徵 2','第二個共同特徵'], ['特徵 3','第三個共同特徵'] ] },
-  { n:9,  chakra:'heart',  text:'生命中什麼事情讓你感激不盡？', hint:'what? when? where?', fields:[ ['WHAT','你最感激的事'], ['WHY','為什麼讓你感激'] ] },
-  { n:10, chakra:'sacral', text:'如果你可以改變自己的成長軌跡，你希望改成什麼樣子？', hint:'when? how? what?', fields:[ ['WHEN/WHAT','想改變的階段或樣子'], ['WHY','為什麼想這樣改'] ] },
-  { n:11, chakra:'third',  text:'用四個字／或一句話簡單形容你的生活故事。', hint:'what? how? why?', fields:[ ['描述','一句話／四字'], ['WHY','為什麼這麼形容'] ] },
-  { n:12, chakra:'solar',  text:'明天醒來能多一個技能或能力，你希望是什麼？為什麼？', fields:[ ['WHAT','想要的能力'], ['WHY','為什麼想要它'] ] },
-  { n:13, chakra:'third',  text:'有一個水晶球能告訴你關於人生的所有事，你最想知道過去還是未來的什麼？', fields:[ ['過去或未來','想知道什麼'], ['WHY','為什麼想知道'] ] },
-  { n:14, chakra:'sacral', text:'你有沒有一直夢想要做的事情？為什麼沒有做？', hint:'when? what? where?', fields:[ ['WHAT','夢想的事情'], ['WHY','為什麼還沒做'] ] },
-  { n:15, chakra:'solar',  text:'你人生中最大的成就是什麼？', hint:'what? when? where?', fields:[ ['WHAT','最大的成就'], ['WHY','為什麼這對你最重要'] ] },
-  { n:16, chakra:'heart',  text:'一段友誼中，你最重視的是什麼？', hint:'what? why? when? where? who?', fields:[ ['WHAT','你最重視的事'], ['WHY','為什麼重視它'] ] },
-  { n:17, chakra:'heart',  text:'你記憶中最珍貴（美好）的事情是什麼？', hint:'what? why? where? who?', fields:[ ['WHAT','最珍貴的回憶'] ] },
-  { n:18, chakra:'root',   text:'你記憶中最可怕（糟糕）的事情是什麼？', hint:'what? why? where? who?', fields:[ ['WHAT','最糟糕的回憶'] ] },
-  { n:19, chakra:'root',   text:'若一年後你會突然離世，你會改變現在的生活方式嗎？為什麼？', fields:[ ['會不會','會或不會的選擇'], ['WHY','為什麼這樣選'] ] },
-  { n:20, chakra:'heart',  text:'朋友對你來說意味著什麼？', hint:'what? why? where? who?', fields:[ ['描述','朋友的意義'], ['WHY','為什麼這樣理解'] ] },
-  { n:21, chakra:'heart',  text:'戀愛和感情在你的生活中扮演什麼角色？', fields:[ ['戀愛-描述','戀愛的角色'], ['戀愛-WHY','為什麼是這樣'], ['感情-描述','感情的角色'], ['感情-WHY','為什麼是這樣'] ] },
-  { n:22, chakra:'heart',  text:'你覺得你伴侶應該有的正面特質，請依序列出 5 個。', fields:[ ['特質 1','第一順位特質'], ['特質 2','第二順位特質'], ['特質 3','第三順位特質'], ['特質 4','第四順位特質'], ['特質 5','第五順位特質'] ] },
-  { n:23, chakra:'root',   text:'你的家庭成員彼此親密嗎？氛圍溫馨嗎？童年比大部分人都開心嗎？', fields:[ ['親密程度','親密程度描述'], ['氣氛','家庭氛圍描述'], ['童年','童年快樂程度'], ['WHY','整體原因'] ] },
-  { n:24, chakra:'root',   text:'你和母親的關係如何？', hint:'what? why? where? who? how?', fields:[ ['HOW','關係的樣貌'], ['WHY','為什麼是這樣'] ] },
-  { n:25, chakra:'third',  text:'用「我們」組 3 個基於現有場景的句子。', fields:[ ['句子 1','我們在這個房間都感覺…'], ['句子 2','我們在這個房間都感覺…'], ['句子 3','我們在這個房間都感覺…'] ] },
-  { n:26, chakra:'heart',  text:'把這個句子補完：「我希望有個人能跟我分享……」', fields:[ ['補充','你希望分享的內容'] ] },
-  { n:27, chakra:'throat', text:'若你想和對方成為親密朋友，列舉對他/她一定要知道的事。', fields:[ ['WHAT','一定要知道的事'], ['WHY','為什麼這件事重要'] ] },
-  { n:28, chakra:'heart',  text:'告訴對方你最喜歡他/她哪一點，據實回答，不說客套話。', fields:[ ['WHAT','最喜歡的那一點'], ['WHY','為什麼喜歡這一點'] ] },
-  { n:29, chakra:'sacral', text:'分享人生中最尷尬的時刻。', fields:[ ['WHEN','發生時間'], ['WHAT/WHY','發生什麼事 + 為什麼尷尬'], ['WHERE','發生地點'] ] },
-  { n:30, chakra:'sacral', text:'上一次你在他人面前哭是什麼時候？及自己哭是何時？因為何事？', fields:[ ['WHEN','時間'], ['WHY','原因'], ['WHO','在誰面前 / 誰相關'] ] },
-  { n:31, chakra:'heart',  text:'你會喜歡未來另一半身上有什麼特質？', fields:[ ['WHAT','你想要的特質'], ['WHY','為什麼是這個'] ] },
-  { n:32, chakra:'solar',  text:'有沒有什麼事情是你認為非常嚴肅，不能開玩笑的？', fields:[ ['WHAT','那件事是什麼'], ['WHY','為什麼不能開玩笑'] ] },
-  { n:33, chakra:'throat', text:'若你今晚會離世，最後悔沒有對誰吐露心聲？為什麼到現在還沒說？', fields:[ ['WHO','那個人是誰'], ['WHY','為什麼沒說 / 想說什麼'] ] },
-  { n:34, chakra:'sacral', text:'房子失火，親人寵物已救出。最後能再救一件物品，你選什麼？為什麼？', fields:[ ['物品','你會救什麼'], ['WHY','為什麼是這個'] ] },
-  { n:35, chakra:'root',   text:'若有家庭成員去世，誰的離開最讓你恐慌？為什麼？', fields:[ ['WHO','那個人是誰'], ['WHY','為什麼最讓你恐慌'] ] },
-  { n:36, chakra:'crown',  text:'說出一件你的個人問題，問對方該如何解決；也讓對方告訴你他眼中你的感受。', fields:[ ['WHAT','你的問題是什麼'], ['HOW','希望對方如何給回饋'] ] }
-];
+ [1,"如果你能在全世界任選一個人和你共進晚餐，他/她/祂 一定會赴約，你會選誰？",[["WHO","你會選誰？"],["WHY","為什麼是這個人？"]]],
+ [2,"你想出名嗎？你希望以什麼樣的方式成名？",[["想不想","說明你想或不想成名"],["WHY","為什麼想/不想"],["HOW","以什麼方式成名"]]],
+ [3,"打電話之前你會先排練一下要說什麼嗎？為什麼？",[["會不會","會或不會的具體情況"],["WHY","為什麼會/不會"]]],
+ [4,"對你來說，「完美」的一天是什麼樣的？",[["WHAT","完美一天的樣子"],["WHY","為什麼這樣是完美"]]],
+ [5,"上一次一個人唱歌是什麼時候？和別人一起唱又是什麼時候？",[["一個人 WHEN","一個人唱歌的時間/情境"],["一起唱 WHEN","和別人一起唱的時間/情境"]]],
+ [6,"活到 90 歲，最後 60 年想保持 30 歲的身體狀態還是心理狀態？只能選一個。",[["身體狀態","選身體狀態的想法"],["心理狀態","選心理狀態的想法"],["WHY","為什麼最終這樣選"]]],
+ [7,"你內心能預感自己何時會離世嗎？想活到幾歲？",[["HOW OLD","你想活到幾歲"],["WHY","為什麼是這個歲數"]]],
+ [8,"列出 3 個你和對方（未來伴侶）在外表上的共同特徵。",[["特徵 1","第一個共同特徵"],["特徵 2","第二個共同特徵"],["特徵 3","第三個共同特徵"]]],
+ [9,"生命中什麼事情讓你感激不盡？",[["WHAT","你最感激的事"],["WHY","為什麼讓你感激"]]],
+ [10,"如果你可以改變自己的成長軌跡，你希望改成什麼樣子？",[["WHEN/WHAT","想改變的階段或樣子"],["WHY","為什麼想這樣改"]]],
+ [11,"用四個字／或一句話簡單形容你的生活故事。",[["描述","一句話／四字"],["WHY","為什麼這麼形容"]]],
+ [12,"明天醒來能多一個技能或能力，你希望是什麼？為什麼？",[["WHAT","想要的能力"],["WHY","為什麼想要它"]]],
+ [13,"有一個水晶球能告訴你關於人生的所有事，你最想知道過去還是未來的什麼？",[["過去或未來","想知道什麼"],["WHY","為什麼想知道"]]],
+ [14,"你有沒有一直夢想要做的事情？為什麼沒有做？",[["WHAT","夢想的事情"],["WHY","為什麼還沒做"]]],
+ [15,"你人生中最大的成就是什麼？",[["WHAT","最大的成就"],["WHY","為什麼這對你最重要"]]],
+ [16,"一段友誼中，你最重視的是什麼？",[["WHAT","你最重視的事"],["WHY","為什麼重視它"]]],
+ [17,"你記憶中最珍貴（美好）的事情是什麼？",[["WHAT","最珍貴的回憶"]]],
+ [18,"你記憶中最可怕（糟糕）的事情是什麼？",[["WHAT","最糟糕的回憶"]]],
+ [19,"若一年後你會突然離世，你會改變現在的生活方式嗎？為什麼？",[["會不會","會或不會的選擇"],["WHY","為什麼這樣選"]]],
+ [20,"朋友對你來說意味著什麼？",[["描述","朋友的意義"],["WHY","為什麼這樣理解"]]],
+ [21,"戀愛和感情在你的生活中扮演什麼角色？",[["戀愛-描述","戀愛的角色"],["戀愛-WHY","為什麼是這樣"],["感情-描述","感情的角色"],["感情-WHY","為什麼是這樣"]]],
+ [22,"你覺得你伴侶應該有的正面特質，請依序列出 5 個。",[["特質 1","第一順位特質"],["特質 2","第二順位特質"],["特質 3","第三順位特質"],["特質 4","第四順位特質"],["特質 5","第五順位特質"]]],
+ [23,"你的家庭成員彼此親密嗎？氛圍溫馨嗎？童年比大部分人都開心嗎？",[["親密程度","親密程度描述"],["氣氛","家庭氛圍描述"],["童年","童年快樂程度"],["WHY","整體原因"]]],
+ [24,"你和母親的關係如何？",[["HOW","關係的樣貌"],["WHY","為什麼是這樣"]]],
+ [25,"用「我們」組 3 個基於現有場景的句子。",[["句子 1","我們在這個房間都感覺…"],["句子 2","我們在這個房間都感覺…"],["句子 3","我們在這個房間都感覺…"]]],
+ [26,"把這個句子補完：「我希望有個人能跟我分享……」",[["補充","你希望分享的內容"]]],
+ [27,"若你想和對方成為親密朋友，列舉對他/她一定要知道的事。",[["WHAT","一定要知道的事"],["WHY","為什麼這件事重要"]]],
+ [28,"告訴對方你最喜歡他/她哪一點，據實回答，不說客套話。",[["WHAT","最喜歡的那一點"],["WHY","為什麼喜歡這一點"]]],
+ [29,"分享人生中最尷尬的時刻。",[["WHEN","發生時間"],["WHAT/WHY","發生什麼事 + 為什麼尷尬"],["WHERE","發生地點"]]],
+ [30,"上一次你在他人面前哭是什麼時候？及自己哭是何時？因為何事？",[["WHEN","時間"],["WHY","原因"],["WHO","在誰面前 / 誰相關"]]],
+ [31,"你會喜歡未來另一半身上有什麼特質？",[["WHAT","你想要的特質"],["WHY","為什麼是這個"]]],
+ [32,"有沒有什麼事情是你認為非常嚴肅，不能開玩笑的？",[["WHAT","那件事是什麼"],["WHY","為什麼不能開玩笑"]]],
+ [33,"若你今晚會離世，最後悔沒有對誰吐露心聲？為什麼到現在還沒說？",[["WHO","那個人是誰"],["WHY","為什麼沒說 / 想說什麼"]]],
+ [34,"房子失火，親人寵物已救出。最後能再救一件物品，你選什麼？為什麼？",[["物品","你會救什麼"],["WHY","為什麼是這個"]]],
+ [35,"若有家庭成員去世，誰的離開最讓你恐慌？為什麼？",[["WHO","那個人是誰"],["WHY","為什麼最讓你恐慌"]]],
+ [36,"說出一件你的個人問題，問對方該如何解決；也讓對方告訴你他眼中你的感受。",[["WHAT","你的問題是什麼"],["HOW","希望對方如何給回饋"]]]
+].map(([n,text,fields])=>({n,text,fields}));
 
-const ADV_MIN_CHARS = 5;    // 進階版：每格需 ≥ 5 字才算「正向回答 YES」
-const BASIC_MIN_CHARS = 1;  // 一般版：不限字數，有填（≥ 1 字）就算數
-const STORE_PREFIX = 'chakra36::';
-// 目前版本所需的最低字數（依 state.mode 動態切換）
-function reqChars() { return state.mode === 'advanced' ? ADV_MIN_CHARS : BASIC_MIN_CHARS; }
-
-/* ══════════════════════════════════════════════════════════════
-   STATE
-   ══════════════════════════════════════════════════════════════ */
-const state = {
-  user: null,         // { email, name, provider }
-  mode: 'basic',      // 'basic'（一般版·不限字數） | 'advanced'（進階版·5字）
-  index: 0,           // current question
-  answers: {},        // { [qNum]: { [fieldKey]: text } }
+/* ───────── 問卷分析 ─────────
+   來源：「心理醫生亞瑟36問題 心理層面 2026-11.docx」的逐題心理層面解讀。
+   每題三部分：
+     focus   這題在看什麼
+     read(A) 依作答內容挑出對應的解讀，回傳字串陣列（A 是讀答案的小工具，見 helper()）
+     reflect 延伸思考，給作答者回頭想的問題 */
+const has=(s,re)=>re.test(s||"");
+const q_=s=>{s=(s||"").replace(/\s+/g," ").trim();return s.length>24?s.slice(0,24)+"…":s};
+const ANALYSIS = {
+ ready: true,
+ intro: "這 36 題出自心理學家亞瑟·阿倫（Arthur Aron）的親密關係研究。下面的解讀依照你寫下的答案，逐題延伸：你寫了什麼、通常代表什麼，以及值得再想一想的地方。答案沒有對錯，解讀只是自我覺察的參考，不是心理診斷。",
+ key: [3,6,10,13,19,33],   // 分析摘要挑出的關鍵題
+ questions: {
+  1:{focus:"你心裡最想見面的人。",read:A=>{const s=A.all,o=[];
+    if(has(s,/過世|已故|去世|往生|離世|在天上|天上的|先父|先母|逝/))o.push("你選了已經不在世上的人：心裡有一部分還活在過去，和這個人之間可能還有想念或沒說完的話。");
+    if(has(s,/老公|老婆|先生|太太|丈夫|妻子|男友|女友|男朋友|女朋友|另一半|伴侶|愛人/))o.push("你選了另一半：你是感性的人；也可能另一半不太好掌握，或平常很少陪你吃飯。");
+    if(has(s,/巴菲特|馬斯克|賈伯斯|比爾蓋茲|蓋茲|郭台銘|首富|總統|名人|明星|偶像|企業家|老闆/))o.push("你選了名人：你比較在乎物質與成就，是偏理性的人。");
+    if(!o.length)o.push(`你選了「${q_(A.f("WHO")||A.all)}」：這個人代表你此刻最想靠近的人或價值。`);return o},
+   reflect:"如果真的和他吃這頓飯，你最想問他哪一個問題？"},
+  2:{focus:"你對成名的渴望，以及是否知道成名的代價。",read:A=>{const s=A.f("想不想")||A.all,o=[];
+    if(has(s,/不想|不要|不需要|不用|沒興趣|不會想|不太想/))o.push("你不想出名：你看見了成名的代價，出名就會被拿放大鏡檢視、失去自由。");
+    else o.push("你想出名：先想想你是否體認到出名和自由之間的取捨，名人一舉一動都會被放大檢視。");
+    if(A.f("HOW"))o.push(`你希望用「${q_(A.f("HOW"))}」的方式成名，這就是你最在乎的事，可以對照第 12、15 題，看看答案是不是指向同一個方向。`);return o},
+   reflect:"如果出名的代價是失去一半的自由，你還要嗎？"},
+  3:{focus:"你說話前的準備程度，看出自信與心思。",read:A=>{const s=A.f("會不會")||A.all;
+    if(has(s,/不一定|看情況|看事情|視情況|看狀況|重要的/))return ["你是看事情重要與否：重要的就會先練習，代表你細心，會思考不同面向。"];
+    if(has(s,/不會|不用|沒有|從不|直接/))return ["你不會先排練：想說什麼就說什麼，直接反應、比較沒有心機。"];
+    if(has(s,/會/))return ["你會先排練：可能是擔心說錯話，對自己還不夠有信心。"];return []},
+   reflect:"最近一次你很想說、卻沒說出口的話是什麼？"},
+  4:{focus:"你心目中完美一天的條件，其實就是你現在缺少的東西。",read:A=>{const s=A.f("WHAT")||A.all,o=[];
+    const n=s.split(/[，,、。；;！!\n]|和|跟|及|與|還有/).map(x=>x.trim()).filter(x=>x.length>0).length;
+    o.push(`你為完美的一天寫了大約 ${n} 個條件。寫下的條件是你目前所缺乏的；條件越多，代表心裡同時有越多件事在煩著你、還沒放下。`);
+    if(has(s,/心情|心境|自己決定|隨心|開心就好/))o.push("你把完美定義成自己的心情：代表你在物質上並不缺乏，能自己決定心情。");
+    if(has(s,/不要太累|不累|休息|放鬆|睡飽|睡到自然醒|沒有壓力|不用工作/))o.push("你寫到不要太累：平常大概有很多事情累著你，要練習不被事情控制。");return o},
+   reflect:"這些條件裡，哪一個是你這個星期就能給自己的？"},
+  5:{focus:"你會不會和自己相處、會不會找朋友紓壓。",read:A=>{const o=[];
+    o.push("一個人唱歌不一定要在 KTV，洗澡、騎車時哼兩句都算，這是和自己相處、自娛自樂的能力。");
+    if(has(A.all,/很久|忘了|不記得|想不起|沒有|好幾年|多年|年前|好久/))o.push("你寫到隔了很久：可能已經很久沒有讓自己排解壓力，或很久沒有和朋友社交了。");
+    else o.push("和別人一起唱，看的是你上次找朋友紓壓是什麼時候；間隔太久就要留意。");return o},
+   reflect:"這個月可以約哪一位朋友一起放鬆一下？"},
+  6:{focus:"你重視身體還是心理，看出理性或感性。",read:A=>{const b=A.f("身體狀態"),m=A.f("心理狀態"),w=A.f("WHY");
+    const pick=b&&!m?"body":m&&!b?"mind":has(w,/身體/)?"body":has(w,/心理|心情|心態/)?"mind":"";
+    if(pick==="body")return ["你選身體：你知道身體是唯一留不住的，心理則可以自己控制，是比較理性的人。"];
+    if(pick==="mind")return ["你選心理：你覺得保持年輕的心情比較重要，是比較感性的人，也擔心身體狀態會影響心理。"];
+    return ["身體和心理你都寫了：再問自己一次，只能留一個的時候你真正會選哪一個。"]},
+   reflect:"你現在最想替哪一個（身體或心理）多做一點保養？"},
+  7:{focus:"你敢不敢面對生死、替人生設定長度。",read:A=>{const m=(A.f("HOW OLD")||A.all).match(/\d{2,3}/);
+    if(m)return [`你給自己 ${m[0]} 歲：敢替人生設定長度，代表你有做夢的能力；超過 ${m[0]} 歲的每一天都是多賺的。`];
+    return ["你沒有寫出想活到幾歲：可能還不太敢碰觸死亡這個話題，或曾經歷親人離世，自己還沒有完全恢復。"]},
+   reflect:"如果還有這麼多年，你想怎麼安排最後的十年？"},
+  8:{focus:"你看外表的方式，反映你想事情的方式。",read:A=>{const s=A.all;
+    if(has(s,/個性|善良|溫柔|體貼|氣質|內在|心地|幽默|笑容|眼神/))return ["你寫到的不全是外表：你真正在乎的是內在。"];
+    if(has(s,/(大|小|長|短|高|挺|圓|彎|雙|單|厚|薄|黑|白|捲|直)[^，,、\s]{0,3}(眼|耳|鼻|嘴|唇|眉|臉|髮|睫|牙)|酒窩|痣|眼皮|虎牙/))return ["你寫到細部特徵（例如一樣的大眼睛）：想事情時容易看見差異，也比較容易鑽牛角尖。"];
+    return ["你寫的是大的部位（例如耳朵、眼睛）：想事情看的是大方向，不太鑽牛角尖。"]},
+   reflect:"你最常在哪些小細節上和別人比較？"},
+  9:{focus:"你覺得生命中最重要的是什麼。",read:A=>[`你最感激「${q_(A.f("WHAT")||A.all)}」。答案沒有對錯，重點在於你能不能對事情抱持感謝，以及遇到麻煩時，記得是誰對你伸出了手。`],
+   reflect:"那個幫過你的人，你親口謝過他了嗎？"},
+  10:{focus:"你從小到大缺少的部分。",read:A=>{const s=A.all;
+    if(has(s,/不需要|不用|不想改|不改|很滿意|滿意|不會改|沒有想改/))return ["你不想改變：代表你對過去發生的事都已經釋懷，過去都成了現在長大的養分。"];
+    return [`你想改變的「${q_(A.f("WHEN/WHAT")||s)}」，就是你從小到大所缺乏的部分，請找機會把它補回來。`]},
+   reflect:"現在的你，可以怎麼替小時候的自己補上這一塊？"},
+  11:{focus:"你怎麼看待自己的生活：正面、抒發，還是回憶。",read:A=>{const s=A.all;
+    if(has(s,/曾經|以前|過去|回憶|當年|那時|那些年|小時候/))return ["你用回憶的方式形容：對那段經歷已經無力改變，它在心裡留下了深刻的痕跡。"];
+    if(has(s,/累|苦|難|辛|煩|無奈|唉|心酸|坎坷|波折|掙扎|委屈|不公|悲|痛|忙/))return ["你的形容帶著情緒：是在抒發對某些事的不滿或感嘆，目前可能正處在比較辛苦的狀態。"];
+    return ["你的形容偏正面：目前的生活狀態大致讓你滿意。"]},
+   reflect:"十年後，你希望能用哪四個字形容自己的生活？"},
+  12:{focus:"你想要的能力，透露你現在在意或缺乏什麼。",read:A=>{const s=A.all;
+    if(has(s,/讀心|看穿|知道別人|知道對方|測謊|看透/))return ["你想要讀心術：可能常被欺騙，很難信任別人，想知道朋友心裡在想什麼。"];
+    if(has(s,/錢|賺|財|富|投資|股票|樂透/))return ["你想要賺錢的能力：代表你目前很在意錢。"];
+    if(has(s,/超人|幫助|救|治病|醫|療癒|助人/))return ["你想用能力幫助需要幫助的人：你的心不只放在自己身上。"];
+    if(has(s,/移動|瞬間|飛|傳送|任意門|分身/))return ["你想要快速移動之類的能力：這個能力用在自己身上，還沒有想到要幫助別人。"];
+    return [`你想要「${q_(A.f("WHAT")||s)}」。看看這個能力是用來讓自己更好，還是也能讓別人更好。`]},
+   reflect:"這個能力到手後，第一件事你會拿來做什麼？"},
+  13:{focus:"你被過去綁住，還是往未來走。",read:A=>{const s=A.f("過去或未來")||A.all,o=[];
+    if(has(s,/過去|以前|當初|真相|為什麼會|那時/))o.push("你想知道過去：心裡有還沒放下的事，做決定時容易被往事綁住。其實過去發生了什麼，一點都不重要了。");
+    else o.push("你想知道未來：代表你對過去已經放下，遇到事情會往前走，不會一直回頭。");
+    const a12=A.q(12).f("WHAT");if(a12)o.push(`對照第 12 題你想要的「${q_(a12)}」：未來有了它，你會開心嗎？如果不會，就要調整方向。`);return o},
+   reflect:"如果水晶球說未來不如你意，你今天會先改變哪一件事？"},
+  14:{focus:"你的夢想，以及你拿來說服自己不去做的理由。",read:A=>{const w=A.f("WHAT"),y=A.f("WHY");
+    if(!w||has(w,/沒有|沒想過|不知道/))return ["你還沒有夢想：可以開始想一想。簡單的就規劃完成；遠大的，至少要敢有夢想。"];
+    const o=[`你的夢想是「${q_(w)}」，請安排時間去完成它。`];
+    if(y)o.push(`你沒做的原因是「${q_(y)}」。想一想：這是真正的阻礙，還是推託的理由？很多人連藉口都說不出來，你至少看見了它。`);return o},
+   reflect:"如果只能先做夢想的十分之一，那會是哪一步？"},
+  15:{focus:"你怎麼定義成就，對自己是否太嚴苛。",read:A=>{const w=A.f("WHAT")||A.all;
+    if(!w||has(w,/沒有|想不到|不知道|還沒/))return ["你寫不出最大的成就：是不是對自己太嚴苛、太負面了？小小一件事也能是成就，輕鬆一點看待。"];
+    return [`你把「${q_(w)}」當成最大的成就，這就是你現在對成就的定義。希望十年後回頭看，你的答案會不一樣。`]},
+   reflect:"今天有哪件小事，值得你肯定自己一下？"},
+  16:{focus:"你在友誼裡最在乎什麼，也透露你常被怎麼對待。",read:A=>{const s=A.all;
+    if(has(s,/誠信|互相|彼此|雙向|互信/))return ["你寫的是雙向的（例如誠信＝誠實＋信任）：你對友誼的體認已經走到「彼此」的階段。"];
+    if(has(s,/不欺騙|真心|誠實|信任|信賴|忠誠|坦白|不背叛/))return ["你寫的是單向的期待（例如不欺騙、真心、信任）：這常是你曾被朋友對待的方式，你希望對方這樣待你。"];
+    return [`你最重視「${q_(A.f("WHAT")||s)}」，寫出來的字彙，代表你在人生中對友誼體會到的階段。`]},
+   reflect:"在這段友誼裡，你自己也給出了同樣的東西嗎？"},
+  17:{focus:"放在你深層快樂記憶裡的事。",read:()=>["你寫下的，是被你珍藏在深層快樂記憶裡的事；低潮時可以回到這裡充電。"],reflect:"這份美好，還能怎麼在現在的生活裡再創造一次？"},
+  18:{focus:"放在你深層陰影記憶裡的事。",read:()=>["你寫下的，是放在深層陰影記憶裡的事。能把它寫出來，就是面對的第一步；如果它到現在還常影響你，可以找信任的人或專業人員聊聊。"],reflect:"那時候的你，最需要聽到哪一句話？"},
+  19:{focus:"你對現在的生活滿不滿意。",read:A=>{const s=A.f("會不會")||A.all;
+    if(has(s,/不會|不改|不用改|不需要/))return ["你不會改變：代表你對目前的生活方式和過往經歷是滿意的。"];
+    return ["你會改變：代表你對目前的生活不太滿意，覺得人生還有很多事情沒有做到。"]},
+   reflect:"那些想改變的事，有哪一件不需要等到最後一年？"},
+  20:{focus:"朋友在你人生這個階段的意義。",read:()=>["任何答案都可以，它反映的是你生命正在經歷的階段。","另一個角度：朋友像一本「社交存摺」。開口請朋友幫忙就像去 ATM 提款，要先看存款夠不夠，不然就會餘額不足；信用好的人像有信用卡，往來多年、紀錄良好的人甚至能開支票。被需要、也能需要別人，就是在存款。"],
+   reflect:"在朋友之間，你是一直提款的人，還是也記得存款？"},
+  21:{focus:"戀愛和感情，在你生命中各扮演什麼角色。",read:()=>["戀愛像有保存期限的產品，需要靠不同的方式和手法加溫，常從一見鍾情開始；感情則像家人，隨時間越來越濃，是日久生情。對照你寫的兩個角色，看看你現在更需要哪一種。"],
+   reflect:"你現在的關係，比較需要加溫，還是需要時間？"},
+  22:{focus:"你心中伴侶的條件，排序就是重要性。",read:A=>{const t=["特質 1","特質 2","特質 3","特質 4","特質 5"].map(k=>A.f(k)).filter(Boolean);
+    return t.length?[`你最看重的是「${q_(t[0])}」。這份排序會用來對照第 27、28、31 題，重複出現的就是你最在乎的。`]:[]},
+   reflect:"這五個特質，你自己身上有幾個？"},
+  23:{focus:"童年和家庭，對現在的你有什麼影響。",read:A=>{const s=A.all;
+    if(has(s,/不開心|不快樂|不好|不親|吵|冷淡|疏離|疏遠|破碎|離婚|打|罵|孤單/))return ["你的童年或家庭氛圍不算快樂：想一想，這段經歷是否影響了你現在看待關係、處理情緒的方式。"];
+    return ["你的家庭與童年整體是溫暖的：這是你面對人生時的安全感來源。"]},
+   reflect:"你想把家裡的哪一點，延續到你自己的生活裡？"},
+  24:{focus:"你自己認為和母親的關係好不好。",read:A=>{const s=A.all;
+    if(has(s,/不好|很差|疏遠|冷淡|吵|衝突|沒聯絡|不聯絡|緊張|不親|距離/))return ["你覺得和母親的關係不太好：這段關係常深深影響我們怎麼愛人、怎麼被愛。"];
+    return ["你覺得和母親的關係是好的：這是你在關係裡的重要支持。"]},
+   reflect:"有沒有一句話，是你一直想對媽媽說的？"},
+  25:{focus:"你能不能描述「我們」共同的感受。",read:()=>["這題練習的是彼此描述感覺。能用「我們」說出共同的感受，代表你願意和對方站在同一邊。"],reflect:"下一次和重要的人相處時，試著說出一句「我們都…」。"},
+  26:{focus:"你渴望與人分享的感受。",read:A=>[`你希望有人能跟你分享「${q_(A.all)}」。這是你心裡渴望被回應的感覺。`],reflect:"身邊有沒有人，其實已經在等你先開口分享？"},
+  27:{focus:"你最在乎、希望對方一定要知道的事。",read:A=>A.cross22(),reflect:"這件事，你曾經清楚地告訴過身邊的人嗎？"},
+  28:{focus:"你最欣賞對方的地方。",read:A=>A.cross22(),reflect:"你最近一次，當面告訴對方你欣賞他，是什麼時候？"},
+  29:{focus:"願不願意把難堪的一面交給對方。",read:()=>["把自己最難堪的時刻分享給對方，等於讓彼此共同經歷同一段記憶，這是拉近關係最快的方式。"],reflect:"現在回頭看那個時刻，你能笑著說出來了嗎？"},
+  30:{focus:"你怎麼看待哭，以及調節情緒的能力。",read:A=>{const s=A.all;
+    if(has(s,/不哭|很少哭|沒哭|不記得|忘了|沒有|不會哭/))return ["你很少哭，或想不起上次哭：想一想，你是不是把哭當成軟弱的表現？在別人面前會不會因為在乎他人而忍住？"];
+    if(has(s,/感動|電影|劇|故事|小說|音樂|歌/))return ["你會因為劇情或事情感動而哭：你知道哭不是軟弱，而是抒發當下的情緒。"];
+    if(has(s,/過世|離開|往生|去世|生病|喪/))return ["你是因為親人離開或生病而哭：這是很正常的情緒反應。"];
+    return ["看看你在別人面前哭和自己哭的差別：有人在場時你會不會忍住？這反映你調節情緒的方式。"]},
+   reflect:"下次想哭的時候，你願意讓誰知道？"},
+  31:{focus:"你期待另一半的特質，常是上一段關係所缺少的。",read:A=>[`你希望另一半有「${q_(A.f("WHAT")||A.all)}」：寫出來的，往往就是上一段關係裡所缺乏的。`,...A.cross22()],reflect:"這個特質，你能先在自己身上培養一點嗎？"},
+  32:{focus:"你開玩笑的底線。",read:A=>[`你的底線是「${q_(A.f("WHAT")||A.all)}」。每個人的底線不同，最常見的是死亡和生病；讓身邊的人知道你的底線，可以少掉很多誤會。`],reflect:"身邊的人知道你的這條底線嗎？"},
+  33:{focus:"你此生最後悔還沒說出口的話。",read:A=>{const w=A.f("WHO")||A.all;
+    if(!w||has(w,/^(沒有|無|沒)/))return ["你沒有寫出任何人：代表這一生到目前為止，沒有放不下的後悔點。"];
+    return [`你寫下的「${q_(w)}」，就是你最應該去面對的人：把想說的話說出口，把想做的事做了。`]},
+   reflect:"這週可以用什麼方式，先對他說出一小句？"},
+  34:{focus:"你在乎的是物質，還是心靈。",read:A=>{const s=A.all;
+    if(has(s,/遺物|照片|相簿|相片|日記|信|紀念|檔案|成長|手寫|禮物|傳家/))return ["你選的是有回憶的東西：你在乎心靈、念舊。建議把照片和重要文件數位化保存，回憶就不怕再遺失。"];
+    if(has(s,/錢|存摺|金|珠寶|電腦|手機|證件|保險|房契|地契|印章|硬碟/))return ["你選的是實用或有價值的東西：你比較在乎物質與現實的保障。"];
+    return [`你選了「${q_(A.f("物品")||s)}」：想一想，它對你的意義是物質上的，還是心靈上的？`]},
+   reflect:"這件東西，現在有好好地被保存嗎？"},
+  35:{focus:"誰是你相處時間最不夠的人。",read:A=>[`你寫的「${q_(A.f("WHO")||A.all)}」，往往就是你相處時間最不夠的人，需要多花一點時間陪他。`],reflect:"這個月，你可以安排哪一天去陪他？"},
+  36:{focus:"你願不願意讓別人看見並回應你的問題。",read:()=>["說出自己的問題，並請對方如實說出在他眼中你對這件事的感受，是讓別人走進來的練習。可以把這題拿給你信任的人，一起討論。"],reflect:"你最想聽誰對這個問題的看法？"}
+ },
+ closing: "這些問題原本是讓兩個人花大約 45 分鐘彼此提問用的，幾乎總能讓雙方感覺更親近。可以把你的結果分享給伴侶、朋友、家人或長期合作夥伴，請他們也做一次，再對照彼此的答案。"
 };
-
-/* ══════════════════════════════════════════════════════════════
-   STORAGE
-   ══════════════════════════════════════════════════════════════ */
-const storeKey = () => STORE_PREFIX + state.mode + '::' + (state.user?.email || 'guest');
-function save() {
-  if (!state.user) return;
-  localStorage.setItem(storeKey(), JSON.stringify({ user: state.user, mode: state.mode, index: state.index, answers: state.answers, ts: Date.now() }));
+function helper(r,n){
+ const a=r.answers[n]||{},q=QUESTIONS[n-1];
+ const A={f:k=>(a[k]||"").trim(),all:q.fields.map(([k])=>(a[k]||"").trim()).filter(Boolean).join("，"),q:m=>helper(r,m)};
+ A.cross22=()=>{ // 第 22 題的特質若重複出現，代表非常重要
+  const t=["特質 1","特質 2","特質 3","特質 4","特質 5"].map(k=>((r.answers[22]||{})[k]||"").trim()).filter(x=>x.length>=2);
+  const hit=t.filter(x=>A.all.includes(x)||x.split(/[、，,\s]/).some(w=>w.length>=2&&A.all.includes(w)));
+  return hit.length?[`和第 22 題你列的伴侶特質「${hit.map(q_).join("、")}」相同：重複出現，代表這對你非常重要。`]:[];
+ };
+ return A;
 }
-function load() {
-  if (!state.user) return false;
-  const raw = localStorage.getItem(storeKey());
-  if (!raw) return false;
-  try {
-    const data = JSON.parse(raw);
-    state.index = data.index || 0;
-    state.answers = data.answers || {};
-    return true;
-  } catch { return false; }
-}
-function clearStore() { if (state.user) localStorage.removeItem(storeKey()); }
+function readQ(r,q){const a=ANALYSIS.questions[q.n];if(!a||!filled(r,q).length)return null;let lines=[];try{lines=a.read(helper(r,q.n))||[]}catch{}return {focus:a.focus,lines,reflect:a.reflect}}
 
-/* ══════════════════════════════════════════════════════════════
-   SCREENS
-   ══════════════════════════════════════════════════════════════ */
-function show(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0, 0);
-}
+const POSTS = [[67,"8月8日獅子門戶全解析","靈性／占星"],[85,"占星骰子（Astrology Dice）","靈性／占星"],[77,"李嗣涔博士｜氣、撓場、同類療法","靈性／占星"],
+ [70,"阿茲海默症預防｜曾醫師三大超食物","身心健康"],[73,"習慣養成的科學三原則","身心健康"],[66,"22 歲後必學的三件事","身心健康"],
+ [68,"NotebookLM 教學｜把 YT 變 Podcast","AI 工具"],[81,"Google AI 免費技巧大全","AI 工具"],[86,"Typeless 語音輸入｜AI 自動清理","AI 工具"]];
 
-/* ══════════════════════════════════════════════════════════════
-   AUTH — Google Identity Services + 訪客模式
-   ══════════════════════════════════════════════════════════════ */
-function decodeJwt(token) {
-  const base = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-  return JSON.parse(decodeURIComponent(atob(base).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
-}
-function setupGoogleAuth() {
-  const wrap = document.getElementById('gsi-btn-wrap');
-  const warn = document.getElementById('gsi-warn');
-  const dbg  = document.getElementById('origin-debug');
+/* ───────── 小工具 ───────── */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},del(k){try{localStorage.removeItem(k)}catch{}}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+const ask=t=>new Promise(r=>{$("#mText").textContent=t;$("#modal").classList.add("on");$("#mOk").onclick=()=>{$("#modal").classList.remove("on");r(true)};$("#mNo").onclick=()=>{$("#modal").classList.remove("on");r(false)}});
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const fmtDate=t=>{const d=new Date(t);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)};
 
-  const proto  = window.location.protocol;
-  const isFile = proto === 'file:';
-  const LIVE_URL = 'https://questions.3minstest.com/chakra36.html';
+/* ───────── 狀態 ───────── */
+let auth = ls.get("c36.auth", null);      // {token,user:{email,name,picture}}
+let rec = null;                            // {id,mode,index,answers,done,shareName}
+let apiOk = null;                          // null 未知、true/false
+let shareCache = {};
 
-  if (isFile) {
-    // 本機檔案：Google 不允許 file:// 來源登入，導向線上版；本機仍可用訪客模式
-    if (dbg) {
-      dbg.style.display = 'block';
-      dbg.innerHTML = `📄 <b style="color:#fbbf24;">本機檔案預覽</b>　Google 登入需在網站上執行（file:// 無法使用）。<br>
-        👉 <a href="${LIVE_URL}" style="color:#60a5fa;">前往線上版登入 · questions.3minstest.com</a><br>
-        或直接用下方「<b>訪客模式</b>」在本機開始作答。`;
-    }
-    wrap.style.display = 'none';
-    return;
-  }
-
-  // 線上（http/https）：隱藏開發用的來源提示，一般使用者不需要看到
-  if (dbg) dbg.style.display = 'none';
-
-  if (!GOOGLE_CLIENT_ID) { wrap.style.display = 'none'; warn.style.display = 'block'; return; }
-  const init = () => {
-    if (!window.google?.accounts?.id) { setTimeout(init, 200); return; }
-    google.accounts.id.initialize({
-      client_id: GOOGLE_CLIENT_ID,
-      callback: resp => {
-        const profile = decodeJwt(resp.credential);
-        loginAs({ email: profile.email, name: profile.name || profile.email.split('@')[0], provider: 'google' });
-      }
-    });
-    google.accounts.id.renderButton(wrap, { theme: 'filled_black', size: 'large', text: 'signin_with', shape: 'pill', width: 320 });
-  };
-  init();
-}
-function applyModeBadge() {
-  const badge = document.getElementById('mode-badge');
-  if (badge) badge.textContent = state.mode === 'advanced' ? '🔮 進階版' : '🌿 一般版';
-}
-function loginAs(user) {
-  state.user = user;
-  load();
-  document.getElementById('user-label').textContent = user.name + ' · ' + user.email;
-  applyModeBadge();
-  show('app-screen');
-  if (state.index >= QUESTIONS.length) { renderResult(); show('result'); return; }
-  renderChakraPanel();
-  renderQuestion();
-  toast(`歡迎，${user.name}`);
+async function api(path, opt={}){
+ const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),opt.timeout||8000);
+ try{
+  const r=await fetch(API+path,{method:opt.method||"GET",signal:ctl.signal,headers:{"Content-Type":"application/json",...(auth&&!opt.anon?{Authorization:"Bearer "+auth.token}:{})},body:opt.body?JSON.stringify(opt.body):undefined});
+  apiOk=true;
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&auth&&!opt.anon){auth=null;ls.del("c36.auth");renderWho()}
+  if(!r.ok)throw Object.assign(new Error(j.detail||"伺服器錯誤"),{status:r.status});
+  return j;
+ }catch(e){if(!e.status)apiOk=false;throw e}finally{clearTimeout(t)}
 }
 
-document.getElementById('guest-start').addEventListener('click', () => {
-  const email = document.getElementById('guest-email').value.trim();
-  const name = document.getElementById('guest-name').value.trim() || (email ? email.split('@')[0] : '訪客');
-  if (!email || !/^\S+@\S+\.\S+$/.test(email)) { toast('請輸入有效的 email'); return; }
-  loginAs({ email, name, provider: 'guest' });
-});
-document.getElementById('btn-logout').addEventListener('click', () => {
-  state.user = null; state.index = 0; state.answers = {};
-  show('intro');
-});
-document.getElementById('btn-restart').addEventListener('click', () => {
-  if (!confirm('確定要清除目前回答並重新作答？')) return;
-  state.index = 0; state.answers = {}; clearStore();
-  renderChakraPanel(); renderQuestion(); show('app-screen');
-});
-document.getElementById('btn-back-app').addEventListener('click', () => show('app-screen'));
-
-/* ══════════════════════════════════════════════════════════════
-   CHAKRA SCORING
-   每填寫一個達標欄位（門檻依版本：進階 ≥5 字 / 一般 ≥1 字） → 該脈輪 +1 score
-   每題填 1 個欄位 → slow（spin=8s）
-   每題填 2+ 欄位  → fast（spin=3s）
-   完全沒填 → 不轉
-   總分百分比 = score / 該脈輪題目可填欄位總數
-   ══════════════════════════════════════════════════════════════ */
-function chakraStats() {
-  const stats = {}; CHAKRA_ORDER.forEach(c => stats[c] = { score: 0, max: 0, filledQs: 0, totalQs: 0, fastQs: 0 });
-  QUESTIONS.forEach(q => {
-    stats[q.chakra].totalQs += 1;
-    stats[q.chakra].max += q.fields.length;
-    const ans = state.answers[q.n] || {};
-    let filled = 0;
-    q.fields.forEach(([k]) => { if ((ans[k] || '').trim().length >= reqChars()) filled += 1; });
-    stats[q.chakra].score += filled;
-    if (filled >= 1) stats[q.chakra].filledQs += 1;
-    if (filled >= 2) stats[q.chakra].fastQs += 1;
-  });
-  CHAKRA_ORDER.forEach(c => {
-    const s = stats[c];
-    s.pct = s.max ? Math.round((s.score / s.max) * 100) : 0;
-  });
-  return stats;
+/* ───────── 計分 ───────── */
+const filled=(r,q)=>q.fields.filter(([k])=>((r.answers[q.n]||{})[k]||"").trim().length>=1);
+function score(r){
+ let answered=0,fields=0,total=0,chars=0;
+ QUESTIONS.forEach(q=>{const f=filled(r,q);total+=q.fields.length;fields+=f.length;if(f.length)answered++;f.forEach(([k])=>chars+=r.answers[q.n][k].trim().length)});
+ return {answered,fields,total,chars};
 }
 
-/* 整體統計：
-   - twoBox：填滿「2 格以上」的題數（雙格共振總數）
-   - positives：達標欄位（正向回答 YES）總數
-   - answered：至少填 1 格的題數
-   - totalFields：全部可填欄位數 */
-function overallStats() {
-  let twoBox = 0, positives = 0, answered = 0, totalFields = 0;
-  QUESTIONS.forEach(q => {
-    const ans = state.answers[q.n] || {};
-    totalFields += q.fields.length;
-    const filled = q.fields.filter(([k]) => (ans[k] || '').trim().length >= reqChars()).length;
-    positives += filled;
-    if (filled >= 1) answered += 1;
-    if (filled >= 2) twoBox += 1;
-  });
-  return { twoBox, positives, answered, totalFields, totalQs: QUESTIONS.length };
+/* ───────── 首頁 ───────── */
+function renderGrid(r){
+ $("#g36").innerHTML=QUESTIONS.map(q=>`<i class="${r&&filled(r,q).length?"on":""}">${q.n}</i>`).join("");
+}
+function renderWho(){
+ const w=$("#who");
+ if(auth){w.innerHTML=`${auth.user.picture&&/^https:\/\//.test(auth.user.picture)?`<img src="${esc(auth.user.picture)}" alt="">`:""}<span>${esc(auth.user.name)}</span><button id="logout" style="min-height:36px;padding:0 12px">登出</button>`;$("#logout").onclick=logout}
+ else w.innerHTML="";
+ $("#loginBox").hidden=!!auth;$("#myrecs").hidden=!auth;
+}
+function renderHome(){
+ const d=ls.get("c36.draft",null);
+ $("#resume").hidden=!(d&&!d.done&&Object.keys(d.answers||{}).length);
+ renderGrid(d);renderWho();
+ $("#posts").innerHTML=POSTS.map(([id,t,c])=>`<a class="post" href="https://t.me/sam00may/${id}" target="_blank" rel="noopener">${esc(t)}<small>${esc(c)}</small></a>`).join("");
 }
 
-function renderModeStats() {
-  const host = document.getElementById('mode-stats');
-  if (!host) return;
-  const o = overallStats();
-  if (state.mode === 'advanced') {
-    host.innerHTML = `
-      <div class="mode-stat-row"><span>🔮 雙格共振題數</span><b>${o.twoBox} / ${o.totalQs}</b></div>
-      <div class="mode-stat-row"><span>✅ 正向回答（YES）</span><b>${o.positives} / ${o.totalFields}</b></div>
-      <div class="mode-stat-row" style="font-size:0.68rem;color:var(--muted);">達標門檻：每格 ≥ ${ADV_MIN_CHARS} 字</div>`;
-  } else {
-    host.innerHTML = `
-      <div class="mode-stat-row"><span>🌿 已作答題數</span><b>${o.answered} / ${o.totalQs}</b></div>
-      <div class="mode-stat-row"><span>📝 已填欄位</span><b>${o.positives} / ${o.totalFields}</b></div>
-      <div class="mode-stat-row" style="font-size:0.68rem;color:var(--muted);">一般版 · 不限字數</div>`;
-  }
+/* ───────── 登入 ───────── */
+function setupGoogle(){
+ if(location.protocol==="file:"){$("#loginMsg").textContent="本機預覽無法使用 Google 登入，請到網站上登入。";return}
+ let tries=0;const init=()=>{
+  if(!window.google?.accounts?.id){if(++tries<50)setTimeout(init,200);else $("#loginMsg").textContent="Google 登入元件載入失敗，可先不登入作答。";return}
+  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogle,ux_mode:"popup"});
+  google.accounts.id.renderButton($("#gsi"),{theme:"filled_black",size:"large",shape:"pill",text:"signin_with",width:280});
+ };init();
+}
+async function onGoogle(resp){
+ $("#loginMsg").textContent="登入中…";
+ try{
+  const j=await api("/c36/login",{method:"POST",body:{credential:resp.credential},anon:true});
+  auth=j;ls.set("c36.auth",j);$("#loginMsg").textContent="";toast(`歡迎，${j.user.name}`);
+  // 這台裝置上未登入時寫的草稿，自動存進帳號
+  const d=ls.get("c36.draft",null);
+  if(d&&Object.keys(d.answers||{}).length){rec=d;await pushSave(true)}
+  renderHome();
+  if(location.hash==="#quiz"&&rec)renderQuiz();
+ }catch(e){$("#loginMsg").textContent=apiOk===false?"登入服務暫時連不上，可以先不登入作答，答案會存在這台裝置。":"登入失敗："+e.message}
+}
+function logout(){auth=null;ls.del("c36.auth");try{google.accounts.id.disableAutoSelect()}catch{}renderHome();if(location.hash==="#records")location.hash="";toast("已登出")}
+
+/* ───────── 保存 ───────── */
+let saveT=null;
+function save(){ // 每次輸入都先存本機；登入者 1.5 秒後存到帳號
+ rec.updated=Date.now();ls.set("c36.draft",rec);
+ if(!auth){setSaved("已存在這台裝置");return}
+ setSaved("儲存中…");clearTimeout(saveT);saveT=setTimeout(()=>pushSave(),1500);
+}
+async function pushSave(quiet){
+ if(!auth||!rec)return;
+ try{await api("/c36/records/"+rec.id,{method:"PUT",body:rec});setSaved("已存到你的帳號")}
+ catch(e){setSaved(apiOk===false?"帳號暫時連不上，已先存在這台裝置":"存到帳號失敗："+e.message);if(!quiet&&e.status===409)toast(e.message)}
+}
+const setSaved=t=>{const e=$("#saved");if(e)e.textContent=t};
+
+/* ───────── 作答 ───────── */
+function startNew(){rec={id:newId(),mode:"basic",index:0,answers:{},done:false,shareName:auth?auth.user.name:""};ls.set("c36.draft",rec);location.hash="quiz"}
+function renderSide(){
+ const sc=score(rec),cur=Math.min(rec.index,35);
+ $("#side").innerHTML=QUESTIONS.map((q,i)=>`<button data-go="${i}" class="${filled(rec,q).length?"on":""} ${i===cur?"cur":""}" aria-label="第 ${q.n} 題">${q.n}</button>`).join("");
+ $("#modeNote").textContent=`已答 ${sc.answered} / 36 題`;
+}
+function renderQuiz(){
+ if(!rec){location.hash="";return}
+ show("s-quiz");
+ const q=QUESTIONS[Math.min(rec.index,35)],a=rec.answers[q.n]||(rec.answers[q.n]={});
+ $("#progT").textContent=`第 ${q.n} / 36 題`;$("#progP").textContent=Math.round(q.n/36*100)+"%";$("#progF").style.width=(q.n/36*100)+"%";
+ $("#qhost").innerHTML=`<div class="qcard">
+  <div class="qn">Q${q.n}</div><div class="qt">${esc(q.text)}</div>
+  <p class="note" style="margin:0">選 1 個以上的欄位回答。</p>
+  <div class="fields">${q.fields.map(([k,ph],i)=>`<div class="f"><label for="f${i}"><span>${esc(k)}</span><span data-c="${i}"></span></label><textarea id="f${i}" data-k="${esc(k)}" placeholder="${esc(ph)}">${esc(a[k]||"")}</textarea></div>`).join("")}</div>
+  <div class="qnav"><button id="prev" ${q.n===1?"disabled":""}>← 上一題</button><span class="saved" id="saved" role="status"></span><button class="pri" id="next">${q.n===36?"完成，看結果":"下一題 →"}</button></div></div>`;
+ const counts=()=>q.fields.forEach(([k],i)=>{const n=(a[k]||"").trim().length,el=$(`[data-c="${i}"]`);el.textContent=`${n} 字`;el.className=n?"ok":""});
+ counts();renderSide();
+ $("#qhost").querySelectorAll("textarea").forEach(t=>t.addEventListener("input",()=>{a[t.dataset.k]=t.value;counts();renderSide();save()}));
+ $("#prev").onclick=()=>{rec.index--;save();renderQuiz()};
+ $("#next").onclick=()=>{
+  if(!filled(rec,q).length){toast("這題請至少寫 1 格");return}
+  if(q.n<36){rec.index++;save();renderQuiz()}else{rec.done=true;rec.index=36;save();if(auth)pushSave();location.hash="result"}
+ };
+ setSaved(auth?"登入中，答案會存到你的帳號":"未登入，答案存在這台裝置");
+ $("#qhost").querySelector("textarea").focus({preventScroll:true});
 }
 
-/* ══════════════════════════════════════════════════════════════
-   CHAKRA PANEL
-   ══════════════════════════════════════════════════════════════ */
-function renderChakraPanel() {
-  const stats = chakraStats();
-  const list = document.getElementById('chakra-list');
-  const currentQ = QUESTIONS[state.index];
-  list.innerHTML = CHAKRA_ORDER.map(key => {
-    const c = CHAKRAS[key]; const s = stats[key];
-    const spinning = s.filledQs > 0;
-    const spinDur = s.fastQs > 0 ? 3 : 8;
-    const isActive = currentQ && currentQ.chakra === key;
-    return `
-      <div class="chakra-row ${spinning ? 'spinning' : ''} ${isActive ? 'active' : ''}"
-           style="color:${c.theme};--spin:${spinDur}s;--spin2:${spinDur*1.5}s;">
-        <div class="chakra-orb"></div>
-        <div class="chakra-meta">
-          <div class="chakra-name"><span>${c.cn} · ${c.en}</span><span class="pct">${s.pct}%</span></div>
-          <div class="chakra-bar"><div class="chakra-fill" style="width:${s.pct}%"></div></div>
-        </div>
-      </div>`;
-  }).join('');
-  renderModeStats();
+/* ───────── 分享文字 ───────── */
+function shareText(r,name,link,lim){ // lim：{chars} 依字數、{enc} 依編碼後長度；不給＝全文
+ const fits=t=>!lim||(lim.chars?t.length<=lim.chars:encodeURIComponent(t).length<=lim.enc);
+ const sc=score(r);
+ const head=[`📝 ${name||"我"}的 36 個問題`,`已回答 ${sc.answered} / 36 題`,``,`── 題目與答案 ──`];
+ const qa=QUESTIONS.map(q=>{const f=filled(r,q);if(!f.length)return null;const an=!lim&&ANALYSIS.ready?readQ(r,q):null; // 全文版（複製／下載／App 分享）附上解讀
+  return [`Q${q.n}. ${q.text}`,...f.map(([k])=>`　${k}：${r.answers[q.n][k].trim()}`),...(an?an.lines.map(l=>`　▸ ${l}`):[]),...(an?[`　▸ 延伸思考：${an.reflect}`]:[])].join("\n")}).filter(Boolean);
+ const tail=link?[``,`完整結果網頁：${link}`,`我也想測：${PAGE_URL}`]:[``,`我也想測：${PAGE_URL}`];
+ const full=[...head,...qa.flatMap(x=>[x,""]),...tail].join("\n");
+ if(fits(full))return {text:full,complete:true};
+ const out=[...head];let i=0;
+ for(;i<qa.length;i++){const t=[...out,qa[i],"",`…還有 ${qa.length-i-1} 題，完整答案請開下面的網頁`,...tail].join("\n");if(!fits(t))break;out.push(qa[i],"")}
+ out.push(`…還有 ${qa.length-i} 題，完整答案請開下面的網頁`,...tail);
+ return {text:out.join("\n"),complete:false};
+}
+const snapshot=(r,name)=>({v:1,name:(name||"").slice(0,40),mode:r.mode,at:Date.now(),answers:Object.fromEntries(QUESTIONS.map(q=>[q.n,Object.fromEntries(filled(r,q).map(([k])=>[k,r.answers[q.n][k].trim()]))]).filter(([,v])=>Object.keys(v).length))});
+async function packLocal(snap){ // 不經伺服器的備援：壓縮後放在網址 #d= 裡
+ const bytes=new TextEncoder().encode(JSON.stringify(snap));
+ let data=bytes,flag="r";
+ if(window.CompressionStream){data=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());flag="z"}
+ let s="";data.forEach(b=>s+=String.fromCharCode(b));
+ return PAGE_URL+"#d="+flag+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function unpackLocal(str){
+ const flag=str[0],b=atob(str.slice(1).replace(/-/g,"+").replace(/_/g,"/"));const u=Uint8Array.from(b,c=>c.charCodeAt(0));
+ const out=flag==="z"?new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()):u;
+ return JSON.parse(new TextDecoder().decode(out));
 }
 
-/* ══════════════════════════════════════════════════════════════
-   QUESTION RENDER
-   ══════════════════════════════════════════════════════════════ */
-function renderQuestion() {
-  const q = QUESTIONS[state.index];
-  const ans = state.answers[q.n] || (state.answers[q.n] = {});
-  const c = CHAKRAS[q.chakra];
-  const req = reqChars();
-  const isAdv = state.mode === 'advanced';
-
-  document.getElementById('progress-text').textContent = `第 ${state.index + 1} / ${QUESTIONS.length} 題`;
-  const pct = Math.round(((state.index) / QUESTIONS.length) * 100);
-  document.getElementById('progress-pct').textContent = pct + '%';
-  document.getElementById('progress-fill').style.width = pct + '%';
-
-  const host = document.getElementById('question-host');
-  host.innerHTML = `
-    <div class="question-card">
-      <span class="q-chakra-badge" style="color:${c.theme};background:${c.theme}1a;border:1px solid ${c.theme}55;">
-        <span class="mini-orb"></span>${c.cn} · ${c.en}
-      </span>
-      <div class="q-num">Q${q.n} / 36</div>
-      <div class="q-text">${q.text}</div>
-      ${(() => {
-        const rule = isAdv ? `每欄位至少 ${req} 字` : `自由書寫、不限字數`;
-        return q.hint
-          ? `<div class="q-hint">提示：${q.hint}　／　${rule}（選 1 ~ 多個欄位回答）</div>`
-          : `<div class="q-hint">${rule}（選 1 ~ 多個欄位回答，至少填 1 個）</div>`;
-      })()}
-      <div class="field-grid">
-        ${q.fields.map(([k, ph], i) => `
-          <div class="field" data-field="${k}">
-            <div class="field-label">
-              <span>${k}</span>
-              <span class="field-counter" data-counter="${k}">${isAdv ? `0 / ${req}` : '0 字'}</span>
-            </div>
-            <textarea class="field-input" data-input="${k}" placeholder="${ph}${isAdv ? `（≥ ${req} 字）` : '（自由書寫）'}">${(ans[k] || '').replace(/</g,'&lt;')}</textarea>
-          </div>
-        `).join('')}
-      </div>
-      <div class="q-foot">
-        <div class="q-foot-meta">已填 <strong id="filled-count">0</strong> / ${q.fields.length} 欄位　·　至少填 1 個</div>
-        <div class="q-nav">
-          <button class="nav-btn" id="btn-prev" ${state.index === 0 ? 'disabled' : ''}>← 上一題</button>
-          <button class="nav-btn primary" id="btn-next">${state.index === QUESTIONS.length - 1 ? '完成 →' : '下一題 →'}</button>
-        </div>
-      </div>
-    </div>`;
-
-  q.fields.forEach(([k]) => {
-    const ta = host.querySelector(`[data-input="${k}"]`);
-    const counter = host.querySelector(`[data-counter="${k}"]`);
-    const fieldEl = host.querySelector(`[data-field="${k}"]`);
-    const update = () => {
-      const val = ta.value;
-      ans[k] = val;
-      const len = val.trim().length;
-      counter.textContent = isAdv ? `${len} / ${req}` : `${len} 字`;
-      counter.classList.toggle('ok', len >= req);
-      fieldEl.classList.toggle('valid', len >= req);
-      updateFilledCount();
-      renderChakraPanel();
-      save();
-    };
-    ta.addEventListener('input', update);
-    update();
-  });
-
-  document.getElementById('btn-prev').addEventListener('click', () => { if (state.index > 0) { state.index -= 1; save(); renderQuestion(); renderChakraPanel(); } });
-  document.getElementById('btn-next').addEventListener('click', goNext);
+/* ───────── 結果 ───────── */
+function renderAnalysis(r){
+ const preview=new URLSearchParams(location.search).get("preview")==="analysis";
+ if(!ANALYSIS.ready&&!preview)return "";
+ const T=t=>t?esc(t):`<span class="todo">（待補）</span>`;
+ const keys=(ANALYSIS.key||[]).map(n=>({q:QUESTIONS[n-1],a:readQ(r,QUESTIONS[n-1])})).filter(x=>x.a&&x.a.lines.length);
+ return `<section class="ana"><h2>問卷分析</h2>
+  <p>${T(ANALYSIS.intro)}</p>
+  ${keys.length?`<h3 style="font-size:18px;margin:16px 0 6px">重點摘要</h3><ul class="sum">${keys.map(x=>`<li><div class="sq"><span>Q${x.q.n}</span>${esc(x.q.text)}</div><div class="sa">${filled(r,x.q).map(([k])=>`<b>${esc(k)}</b>${esc(r.answers[x.q.n][k].trim())}`).join("\n")}</div><div class="si">${x.a.lines.map(l=>"▸ "+esc(l)).join("<br>")}</div></li>`).join("")}</ul>`:""}
+  <p class="note" style="margin:14px 0 0">每一題的詳細解讀，接在下方你的答案後面。</p>
+  <p>${T(ANALYSIS.closing)}</p></section>`;
+}
+async function renderResult(r,opts={}){
+ show("s-result");
+ const sc=score(r),mine=!opts.shared,name=opts.name||(r.shareName)||"";
+ $("#rTitle").textContent=mine?"你的 36 個問題":`${name||"朋友"}的 36 個問題`;
+ $("#rSub").textContent=opts.at?`${fmtDate(opts.at)} 作答`:"";
+ $("#rStats").innerHTML=`<div class="stat"><b>${sc.answered} / 36</b><span>已作答題數</span></div><div class="stat"><b>${sc.fields} / ${sc.total}</b><span>寫下的欄位</span></div><div class="stat"><b>${sc.chars.toLocaleString()}</b><span>總字數</span></div>`;
+ $("#rBars").innerHTML="";
+ $("#rAna").innerHTML=renderAnalysis(r);
+ const ext=q=>{if(!ANALYSIS.ready)return "";const a=readQ(r,q);if(!a)return "";return `<div class="ext"><b>這題在看：</b>${esc(a.focus)}${a.lines.map(l=>`<br>▸ ${esc(l)}`).join("")}<br><b>延伸思考：</b>${esc(a.reflect)}</div>`};
+ $("#rQA").innerHTML=QUESTIONS.map(q=>{const f=filled(r,q);return `<div class="qa" id="q${q.n}"><h3>Q${q.n}. ${esc(q.text)}</h3>${f.length?f.map(([k])=>`<p><b>${esc(k)}</b>${esc(r.answers[q.n][k].trim())}</p>`).join(""):`<p class="note">（未作答）</p>`}${f.length?ext(q):""}</div>`}).join("");
+ $("#rShare").innerHTML=mine?`<section class="share no-print"><h2>分享完整結果</h2>
+  <p class="note" style="margin:0">分享出去的是你的 36 題題目和答案，不只是網址。先填要顯示的名字，再按「建立分享」。</p>
+  <div class="row"><input id="shName" maxlength="40" placeholder="分享時顯示的名字（可留空）" value="${esc(name)}" aria-label="分享時顯示的名字"><button class="pri" id="shMake">建立分享</button></div>
+  <div id="shOut"></div></section>`:"";
+ $("#rActs").innerHTML=mine?`<button class="pri" id="again">再做一次</button><button id="edit">回去修改答案</button>${auth?`<button id="toRecs">我的紀錄</button>`:""}`:`<a class="btn pri" href="${PAGE_URL}">我也要測</a>`;
+ if(mine){
+  $("#shMake").onclick=()=>makeShare(r);
+  $("#again").onclick=async()=>{if(await ask(auth?"開始新的一份作答？這份會保留在「我的紀錄」。":"開始新的一份作答？未登入時這台裝置只保留一份，這份結果會被取代；想留著請先登入或分享。"))startNew()};
+  $("#edit").onclick=()=>{r.index=0;location.hash="quiz"};
+  if(auth)$("#toRecs").onclick=()=>location.hash="records";
+ }
+}
+async function makeShare(r){
+ const btn=$("#shMake"),name=$("#shName").value.trim();r.shareName=name;save();
+ btn.disabled=true;btn.textContent="建立中…";
+ const snap=snapshot(r,name),key=JSON.stringify(snap.answers)+name;
+ let link=shareCache[key],via="server";
+ if(!link){try{const j=await api("/c36/share",{method:"POST",body:{snapshot:snap},anon:true,timeout:6000});link=PAGE_URL+"#s="+j.id}catch{link=await packLocal(snap);via="local"}shareCache[key]=link}
+ btn.disabled=false;btn.textContent="重新建立";
+ const T=l=>encodeURIComponent(shareText(r,name,link,l).text),full=shareText(r,name,link).text,subj=encodeURIComponent(`${name||"我"}的 36 個問題`);
+ const mailFull=shareText(r,name,link,{enc:7000});
+ const ch=[
+  navigator.share?`<button class="btn" id="shNative"><span class="ic" style="background:#555">⇪</span>分享完整結果到 App</button>`:"",
+  `<a class="btn" target="_blank" rel="noopener" href="https://line.me/R/share?text=${T({chars:4800})}"><span class="ic" style="background:#06c755">L</span>LINE</a>`,
+  `<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${T({chars:3800})}"><span class="ic" style="background:#229ed9">TG</span>Telegram</a>`,
+  `<a class="btn" href="mailto:?subject=${subj}&body=${encodeURIComponent(mailFull.text)}"><span class="ic" style="background:#8a6d3b">@</span>Email</a>`,
+  `<a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&su=${subj}&body=${T({enc:7000})}"><span class="ic" style="background:#d93025">G</span>Gmail</a>`,
+  `<button class="btn" id="shCopy"><span class="ic" style="background:#3d4180">⧉</span>複製全文</button>`,
+  `<button class="btn" id="shTxt"><span class="ic" style="background:#3d4180">↓</span>下載文字檔</button>`,
+  `<button class="btn" id="shPrint"><span class="ic" style="background:#3d4180">⎙</span>列印／存 PDF</button>`].join("");
+ $("#shOut").innerHTML=`<div class="chan">${ch}</div><p class="linkbox">完整結果網頁：<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.length>90?link.slice(0,90)+"…":link)}</a>　<button id="shLink" style="min-height:34px;padding:0 12px;font-size:14px">複製網址</button></p>
+  <p class="note" style="margin:4px 0 0">${via==="server"?"收到的人打開網頁就能看到完整的 36 題題目與答案。":"分享伺服器暫時連不上，改用把答案直接放在網址裡的長連結，一樣能看到完整內容。"}Email 因為網址長度有限制，答案較多時只帶前幾題加網頁連結；要整份放進信裡，請按「複製全文」後貼上。</p>`;
+ const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch{toast("複製失敗，請長按選取")}};
+ $("#shCopy").onclick=()=>copy(full,"已複製完整題目與答案");
+ $("#shLink").onclick=()=>copy(link,"已複製網址");
+ $("#shPrint").onclick=()=>window.print();
+ $("#shTxt").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([full],{type:"text/plain;charset=utf-8"}));a.download=`36個問題_${name||"作答"}.txt`;document.body.append(a);a.click();a.remove()};
+ if($("#shNative"))$("#shNative").onclick=async()=>{try{await navigator.share({title:`${name||"我"}的 36 個問題`,text:full})}catch{}};
 }
 
-function updateFilledCount() {
-  const q = QUESTIONS[state.index];
-  const ans = state.answers[q.n] || {};
-  const filled = q.fields.filter(([k]) => (ans[k] || '').trim().length >= reqChars()).length;
-  const el = document.getElementById('filled-count');
-  if (el) el.textContent = filled;
+/* ───────── 匯入答案（貼連結／貼資料） ───────── */
+let impTab="link",impData=null,lastShared=null;
+const normT=s=>(s||"").replace(/[\s\p{P}\p{S}]/gu,"");
+function cleanAnswers(obj){ // 只留有效題號；不認得的欄位併到第一格
+ const out={};
+ Object.entries(obj||{}).forEach(([n,v])=>{const q=QUESTIONS[+n-1];if(!q||!v||typeof v!=="object")return;
+  Object.entries(v).forEach(([k,t])=>{t=String(t??"").trim();if(!t)return;const f=q.fields.find(([fk])=>fk.toLowerCase()===String(k).trim().toLowerCase());const key=f?f[0]:q.fields[0][0];
+   const a=out[q.n]||(out[q.n]={});a[key]=a[key]?a[key]+"\n"+t:t})});
+ return out;
 }
-
-function goNext() {
-  const q = QUESTIONS[state.index];
-  const ans = state.answers[q.n] || {};
-  const filled = q.fields.filter(([k]) => (ans[k] || '').trim().length >= reqChars()).length;
-  if (filled === 0) { toast(state.mode === 'advanced' ? `本題請至少填 1 個欄位（≥ ${reqChars()} 字）` : '本題請至少填 1 個欄位'); return; }
-  if (state.index < QUESTIONS.length - 1) {
-    state.index += 1; save(); renderQuestion(); renderChakraPanel();
-  } else {
-    state.index = QUESTIONS.length; save(); renderResult(); show('result');
-  }
+function parseText(txt){
+ const ans={};let cur=null,field=null;
+ const qStart=/^\s*(?:[Qq]\s*(\d{1,2})|第\s*(\d{1,2})\s*題|(\d{1,2})\s*[.、．:：)）])\s*[.、．:：)）]?\s*(.*)$/;
+ const skip=/^\s*(▸|──|📝|已回答\s*\d|完整結果網頁|我也想測|…還有|這題在看|延伸思考)/;
+ const put=v=>{v=v.trim();if(!v)return;const a=ans[cur.n]||(ans[cur.n]={});a[field]=a[field]?a[field]+"\n"+v:v};
+ const add=t=>{
+  const lm=t.match(/^([^：:]{1,16})[：:]\s*(.*)$/);
+  if(lm){const f=cur.fields.find(([k])=>k.toLowerCase()===lm[1].trim().toLowerCase());if(f){field=f[0];put(lm[2]);return}}
+  if(!field)field=cur.fields[0][0];put(t)};
+ for(const raw of txt.split(/\r?\n/)){
+  const line=raw.replace(/　/g," ").trim();
+  if(!line||skip.test(line))continue;
+  const m=line.match(qStart),n=m?+(m[1]||m[2]||m[3]):0;
+  if(n>=1&&n<=36){
+   cur=QUESTIONS[n-1];field=null;let rest=m[4].trim();
+   if(rest&&normT(rest).startsWith(normT(cur.text).slice(0,6))){ // 這行是題目本身；題目後面若還接著答案就留下
+    const i=Math.max(rest.lastIndexOf("？"),rest.lastIndexOf("?"));rest=i>=0?rest.slice(i+1).trim():""}
+   if(rest)add(rest);continue}
+  if(cur)add(line);
+ }
+ return ans;
 }
-
-/* ══════════════════════════════════════════════════════════════
-   RESULT
-   ══════════════════════════════════════════════════════════════ */
-function renderResult() {
-  const stats = chakraStats();
-
-  const o = overallStats();
-  const rs = document.getElementById('result-stats');
-  if (rs) {
-    rs.innerHTML = state.mode === 'advanced'
-      ? `
-        <div class="result-stat"><div class="num">${o.twoBox}/${o.totalQs}</div><div class="lbl">🔮 雙格共振題數</div></div>
-        <div class="result-stat"><div class="num">${o.positives}/${o.totalFields}</div><div class="lbl">✅ 正向回答（YES · ≥${ADV_MIN_CHARS}字）</div></div>
-        <div class="result-stat"><div class="num">${o.answered}/${o.totalQs}</div><div class="lbl">📝 已作答題數</div></div>`
-      : `
-        <div class="result-stat"><div class="num">${o.answered}/${o.totalQs}</div><div class="lbl">🌿 已作答題數</div></div>
-        <div class="result-stat"><div class="num">${o.positives}/${o.totalFields}</div><div class="lbl">📝 已填欄位</div></div>
-        <div class="result-stat"><div class="num">不限</div><div class="lbl">✍️ 一般版 · 字數不限</div></div>`;
-  }
-
-  const grid = document.getElementById('chakra-grid');
-  grid.innerHTML = CHAKRA_ORDER.map(k => {
-    const c = CHAKRAS[k]; const s = stats[k];
-    return `
-      <div class="chakra-card" style="color:${c.theme};">
-        <div class="chakra-card-name">${c.en}</div>
-        <div class="chakra-card-cn">${c.cn}</div>
-        <div class="chakra-card-pct">${s.pct}%</div>
-        <div class="chakra-card-bar"><div class="chakra-card-bar-fill" style="width:${s.pct}%"></div></div>
-        <div class="chakra-card-desc">${c.desc}<br><span style="color:var(--muted);font-size:0.72rem;">${s.score}/${s.max} 欄位 · ${s.filledQs}/${s.totalQs} 題</span></div>
-      </div>`;
-  }).join('');
-
-  const list = document.getElementById('answers-list');
-  list.innerHTML = QUESTIONS.map(q => {
-    const ans = state.answers[q.n] || {};
-    const filled = q.fields.filter(([k]) => (ans[k] || '').trim().length >= reqChars());
-    if (!filled.length) return '';
-    return `
-      <div class="answer-item">
-        <div class="answer-q">Q${q.n}．${q.text}</div>
-        ${filled.map(([k]) => `<div class="answer-field"><b>${k}</b>${(ans[k] || '').replace(/</g,'&lt;')}</div>`).join('')}
-      </div>`;
-  }).filter(Boolean).join('') || '<p style="color:var(--muted);font-size:0.85rem;">尚無有效回答</p>';
-
-  refreshShareLinks();
+async function readLink(str){
+ const m=str.match(/#(s|d)=([A-Za-z0-9_\-]+)/)||(/^[A-Za-z0-9_-]{6,24}$/.test(str.trim())?[null,"s",str.trim()]:null);
+ if(!m)throw new Error("看不出這是分享連結，網址裡要有 #s= 或 #d=。");
+ try{return m[1]==="s"?await api("/c36/share/"+encodeURIComponent(m[2]),{anon:true}):await unpackLocal(m[2])}
+ catch(e){throw new Error(m[1]==="s"?(apiOk===false?"分享伺服器暫時連不上，請稍後再試。":"找不到這個分享，網址可能不完整。"):"這個長連結不完整，請確認整段網址都有貼上。")}
 }
-
-/* ══════════════════════════════════════════════════════════════
-   EXPORT / SHARE
-   ══════════════════════════════════════════════════════════════ */
-const CHANNEL_URL = 'https://t.me/sam00may';
-
-function buildPayload() {
-  return {
-    user: state.user,
-    completedAt: new Date().toISOString(),
-    chakras: chakraStats(),
-    answers: QUESTIONS.map(q => ({
-      n: q.n, chakra: q.chakra, text: q.text,
-      fields: Object.fromEntries(q.fields.map(([k]) => [k, (state.answers[q.n] || {})[k] || '']))
-    }))
-  };
+async function importFrom(){
+ const out=$("#impOut");out.innerHTML=`<p class="impres note">辨識中…</p>`;impData=null;
+ try{
+  let answers,name="";
+  const raw=(impTab==="link"?$("#impUrl").value:$("#impTxt").value).trim();
+  if(!raw)throw new Error(impTab==="link"?"請先貼上連結。":"請先貼上答案文字。");
+  if(impTab==="link"||(/#(s|d)=/.test(raw)&&raw.length<4000&&!/\n.*\n/.test(raw))){const s=await readLink(raw);answers=cleanAnswers(s.answers);name=s.name||""}
+  else{let j=null;try{j=JSON.parse(raw)}catch{}answers=j&&j.answers?cleanAnswers(j.answers):cleanAnswers(parseText(raw));name=j?.name||""}
+  const ns=Object.keys(answers).map(Number).sort((a,b)=>a-b);
+  if(!ns.length)throw new Error("沒有辨識到任何題號。每題前面請加上題號，例如「Q1」「1.」或「第1題」。");
+  impData={answers,name};
+  const cells=ns.reduce((s,n)=>s+Object.keys(answers[n]).length,0);
+  out.innerHTML=`<div class="impres"><b>辨識到 ${ns.length} 題、${cells} 格答案${name?`（${esc(name)}）`:""}</b>${ns.length<36?`<div class="note">沒有的題目：${QUESTIONS.filter(q=>!answers[q.n]).map(q=>"Q"+q.n).join("、")}</div>`:""}
+   <ul>${ns.map(n=>`<li>Q${n}　${esc(q_(Object.values(answers[n]).join("／")))}</li>`).join("")}</ul>
+   <div class="cta"><button class="pri" id="impApply">帶入測驗</button><button id="impResult">直接看結果</button></div></div>`;
+  $("#impApply").onclick=()=>applyImport(impData,false);
+  $("#impResult").onclick=()=>applyImport(impData,true);
+ }catch(e){out.innerHTML=`<p class="impres" style="color:#ff9b9b">${esc(e.message)}</p>`}
 }
-
-function buildMarkdown() {
-  const stats = chakraStats();
-  const u = state.user || { name: '訪客', email: '' };
-  const lines = [];
-  const o = overallStats();
-  const modeLabel = state.mode === 'advanced' ? `進階版（每格 ≥ ${ADV_MIN_CHARS} 字）` : '一般版（不限字數）';
-  lines.push(`# 身心靈檢測 · 36問脈輪共振`);
-  lines.push(``);
-  lines.push(`> **${u.name}**（${u.email || '未登入'}）　·　${new Date().toLocaleString()}`);
-  lines.push(`> 版本：**${modeLabel}**`);
-  lines.push(`> 📡 由 [t.me/sam00may](${CHANNEL_URL}) 製作分享`);
-  lines.push(``);
-  if (state.mode === 'advanced') {
-    lines.push(`## 📊 作答統計`);
-    lines.push(``);
-    lines.push(`- 🔮 雙格共振題數：**${o.twoBox} / ${o.totalQs}**`);
-    lines.push(`- ✅ 正向回答（YES · ≥ ${ADV_MIN_CHARS} 字）：**${o.positives} / ${o.totalFields}**`);
-    lines.push(`- 📝 已作答題數：**${o.answered} / ${o.totalQs}**`);
-    lines.push(``);
-  } else {
-    lines.push(`## 📊 作答統計`);
-    lines.push(``);
-    lines.push(`- 🌿 已作答題數：**${o.answered} / ${o.totalQs}**`);
-    lines.push(`- 📝 已填欄位：**${o.positives} / ${o.totalFields}**`);
-    lines.push(``);
-  }
-  lines.push(`## 🌈 脈輪能量圖譜`);
-  lines.push(``);
-  lines.push(`| 脈輪 | 中文 | 共振% | 已填欄位 | 已答題 |`);
-  lines.push(`|---|---|---|---|---|`);
-  CHAKRA_ORDER.forEach(k => {
-    const c = CHAKRAS[k]; const s = stats[k];
-    lines.push(`| ${c.en} | ${c.cn} | **${s.pct}%** | ${s.score}/${s.max} | ${s.filledQs}/${s.totalQs} |`);
-  });
-  lines.push(``);
-  lines.push(`## 📜 36 題回答`);
-  lines.push(``);
-  QUESTIONS.forEach(q => {
-    const ans = state.answers[q.n] || {};
-    const filled = q.fields.filter(([k]) => (ans[k] || '').trim().length >= reqChars());
-    if (!filled.length) return;
-    lines.push(`### Q${q.n}．${q.text}`);
-    lines.push(`> 對應脈輪：${CHAKRAS[q.chakra].cn} (${CHAKRAS[q.chakra].en})`);
-    lines.push(``);
-    filled.forEach(([k]) => { lines.push(`- **${k}**：${(ans[k] || '').trim()}`); });
-    lines.push(``);
-  });
-  lines.push(`---`);
-  lines.push(`📡 更多測驗 · 訂閱頻道：[t.me/sam00may](${CHANNEL_URL})`);
-  return lines.join('\n');
+async function applyImport(d,toResult){
+ const cur=ls.get("c36.draft",null);
+ if(cur&&Object.keys(cur.answers||{}).length&&!auth&&!await ask("這台裝置已經有一份作答，帶入後會被取代。要繼續嗎？"))return;
+ const first=QUESTIONS.findIndex(q=>!d.answers[q.n]);
+ rec={id:newId(),mode:"basic",index:toResult?36:(first<0?0:first),answers:JSON.parse(JSON.stringify(d.answers)),done:!!toResult,shareName:auth?auth.user.name:(d.name||""),updated:Date.now()};
+ ls.set("c36.draft",rec);if(auth)pushSave(true);
+ toast(`已帶入 ${Object.keys(rec.answers).length} 題`);
+ $("#impBox").hidden=true;location.hash=toResult?"result":"quiz";
 }
+const setImpTab=t=>{impTab=t;document.querySelectorAll("#impBox [role=tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));$("#impLink").hidden=t!=="link";$("#impText").hidden=t!=="text";$("#impOut").innerHTML=""};
+document.querySelectorAll("#impBox [role=tab]").forEach(b=>b.onclick=()=>setImpTab(b.dataset.t));
+$("#impOpen").onclick=()=>{const b=$("#impBox");b.hidden=!b.hidden;if(!b.hidden)(impTab==="link"?$("#impUrl"):$("#impTxt")).focus()};
+$("#impClose").onclick=()=>{$("#impBox").hidden=true};
+$("#impGo").onclick=importFrom;
+$("#impUrl").addEventListener("keydown",e=>{if(e.key==="Enter")importFrom()});
 
-function buildShareSummary() {
-  const stats = chakraStats();
-  const u = state.user || { name: '訪客' };
-  const top = CHAKRA_ORDER.map(k => ({ k, cn: CHAKRAS[k].cn, pct: stats[k].pct }))
-    .sort((a, b) => b.pct - a.pct);
-  const lines = [];
-  lines.push(`🌈 ${u.name} 的身心靈檢測 · 36問脈輪結果`);
-  lines.push(``);
-  top.forEach(t => lines.push(`${t.cn}：${t.pct}%`));
-  lines.push(``);
-  lines.push(`最強：${top[0].cn} ${top[0].pct}%`);
-  lines.push(`最待開發：${top[top.length-1].cn} ${top[top.length-1].pct}%`);
-  lines.push(``);
-  lines.push(`📡 測驗來自：${CHANNEL_URL}`);
-  return lines.join('\n');
+/* ───────── 我的紀錄 ───────── */
+async function renderRecs(){
+ show("s-recs");
+ if(!auth){$("#recsNote").textContent="登入後才看得到存在帳號裡的紀錄。";$("#recs").innerHTML="";return}
+ $("#recsNote").textContent="載入中…";
+ try{
+  const list=await api("/c36/records");
+  $("#recsNote").textContent=list.length?`共 ${list.length} 份，最新的在最上面。`:"還沒有紀錄。";
+  $("#recs").innerHTML=list.map(x=>`<div class="rec"><div><b>${fmtDate(x.updated*1000)}</b>　${x.done?"已完成":"作答中"}<div class="note">已答 ${x.answered} / 36 題</div></div><div class="acts"><button data-open="${esc(x.id)}">${x.done?"看結果":"繼續作答"}</button><button data-del="${esc(x.id)}" aria-label="刪除這份紀錄">刪除</button></div></div>`).join("");
+ }catch(e){$("#recsNote").textContent=apiOk===false?"帳號服務暫時連不上，請稍後再試。":"讀取失敗："+e.message}
 }
-
-function downloadBlob(content, filename, mime) {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click(); a.remove();
-  URL.revokeObjectURL(url);
-}
-
-function fileStub() {
-  const id = (state.user?.email || 'guest').replace(/[^a-z0-9]/gi, '_');
-  return `chakra36_${id}_${Date.now()}`;
-}
-
-function exportJson()     { downloadBlob(JSON.stringify(buildPayload(), null, 2), fileStub() + '.json', 'application/json'); toast('已匯出 JSON'); }
-function exportMarkdown() { downloadBlob(buildMarkdown(), fileStub() + '.md', 'text/markdown'); toast('已匯出 Markdown'); }
-function exportPdf()      { toast('開啟列印視窗 → 選「儲存為 PDF」'); setTimeout(() => window.print(), 300); }
-
-async function copyToClipboard() {
-  try {
-    await navigator.clipboard.writeText(buildMarkdown());
-    toast('已複製 Markdown 到剪貼簿');
-  } catch {
-    toast('複製失敗，請手動匯出');
-  }
-}
-
-function refreshShareLinks() {
-  const summary = buildShareSummary();
-  const enc = encodeURIComponent(summary);
-  const url = encodeURIComponent(CHANNEL_URL);
-  const subj = encodeURIComponent('我的身心靈檢測 · 36問脈輪結果');
-
-  document.getElementById('btn-email').href    = `mailto:?subject=${subj}&body=${enc}`;
-  document.getElementById('btn-tg').href       = `https://t.me/share/url?url=${url}&text=${enc}`;
-  document.getElementById('btn-line').href     = `https://line.me/R/msg/text/?${enc}`;
-  document.getElementById('btn-wa').href       = `https://wa.me/?text=${enc}`;
-  document.getElementById('btn-im').href       = `sms:&body=${enc}`;
-}
-
-/* ══════════════════════════════════════════════════════════════
-   TOAST
-   ══════════════════════════════════════════════════════════════ */
-let toastTimer;
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
-}
-
-/* ══════════════════════════════════════════════════════════════
-   CHANNEL POSTS
-   ══════════════════════════════════════════════════════════════ */
-let channelFilter = 'all';
-function renderChannelPage() {
-  const tabs = document.getElementById('ch-tabs');
-  tabs.innerHTML = CHANNEL_CATS.map(c => `
-    <button class="ch-tab ${channelFilter === c.key ? 'active' : ''}" data-cat="${c.key}">
-      ${c.emoji} ${c.label}
-    </button>
-  `).join('');
-  tabs.querySelectorAll('.ch-tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      channelFilter = btn.dataset.cat;
-      renderChannelPage();
-    });
-  });
-
-  const grid = document.getElementById('ch-grid');
-  const posts = CHANNEL_POSTS.filter(p => channelFilter === 'all' || p.cat === channelFilter);
-  grid.innerHTML = posts.map(p => {
-    const cat = CHANNEL_CATS.find(c => c.key === p.cat);
-    const bg = cat.color + '22';
-    return `
-      <a class="ch-card" href="https://t.me/sam00may/${p.id}" target="_blank" rel="noopener"
-         style="--accent-c:${cat.color};--accent-c-bg:${bg};">
-        <div class="ch-meta">
-          <span class="ch-cat-pill">${cat.emoji} ${cat.label}</span>
-          <span>· #${p.id}</span>
-        </div>
-        <h4>${p.title}</h4>
-        <p>${p.excerpt}</p>
-        <div class="ch-card-foot">
-          <span class="read">在 Telegram 開啟 →</span>
-          <span style="color:var(--muted);">t.me/sam00may</span>
-        </div>
-      </a>`;
-  }).join('') || '<p style="color:var(--muted);text-align:center;padding:40px;">這個分類暫無文章</p>';
-}
-
-document.getElementById('btn-view-channel').addEventListener('click', () => {
-  renderChannelPage();
-  show('channel');
-});
-document.getElementById('btn-channel-back').addEventListener('click', () => {
-  show(state.user ? 'app-screen' : 'intro');
+$("#recs").addEventListener("click",async e=>{
+ const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+ if(o){try{const r=await api("/c36/records/"+o.dataset.open);rec={id:r.id,mode:r.mode,index:r.index,answers:r.answers||{},done:r.done,shareName:r.shareName||""};ls.set("c36.draft",rec);location.hash=rec.done?"result":"quiz"}catch(err){toast(err.message)}}
+ if(d&&await ask("刪除這份紀錄？刪除後無法復原。")){try{await api("/c36/records/"+d.dataset.del,{method:"DELETE"});toast("已刪除");renderRecs()}catch(err){toast(err.message)}}
 });
 
-/* ══════════════════════════════════════════════════════════════
-   BOOT
-   ══════════════════════════════════════════════════════════════ */
-document.getElementById('btn-md').addEventListener('click', exportMarkdown);
-document.getElementById('btn-pdf').addEventListener('click', exportPdf);
-document.getElementById('btn-json').addEventListener('click', exportJson);
-document.getElementById('btn-copy').addEventListener('click', copyToClipboard);
-document.getElementById('year').textContent = new Date().getFullYear();
-
-/* ── 版本選擇（一般版 / 進階版） ── */
-document.querySelectorAll('.mode-card').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.mode = btn.dataset.mode;
-    document.querySelectorAll('.mode-card').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
-  });
-});
-
-setupGoogleAuth();
+/* ───────── 路由 ───────── */
+async function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith("s=")||h.startsWith("d=")){
+  show("s-result");$("#rTitle").textContent="載入中…";
+  try{const s=h.startsWith("s=")?await api("/c36/share/"+encodeURIComponent(h.slice(2)),{anon:true}):await unpackLocal(h.slice(2));
+   lastShared={answers:cleanAnswers(s.answers),name:s.name||""};
+   await renderResult({mode:s.mode,answers:s.answers||{}},{shared:true,name:s.name,at:s.at||(s.created*1000)});
+   $("#rActs").insertAdjacentHTML("beforeend",`<button id="shImport">把這份答案帶入測驗</button>`);
+   $("#shImport").onclick=()=>applyImport(lastShared,false)}
+  catch{$("#rTitle").textContent="這個分享連結打不開";$("#rSub").textContent="可能是網址不完整，或分享伺服器暫時連不上。";["#rStats","#rBars","#rQA","#rShare","#rAna"].forEach(s=>$(s).innerHTML="");$("#rActs").innerHTML=`<a class="btn pri" href="${PAGE_URL}">去做測驗</a>`}
+  return;
+ }
+ if(!rec)rec=ls.get("c36.draft",null);
+ if(h==="quiz"&&rec)return renderQuiz();
+ if(h==="result"&&rec)return renderResult(rec);
+ if(h==="records")return renderRecs();
+ show("s-home");renderHome();
+}
+$("#side").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&rec){rec.index=+b.dataset.go;save();renderQuiz()}});
+$("#start").onclick=async()=>{const d=ls.get("c36.draft",null);if(d&&!d.done&&Object.keys(d.answers||{}).length&&!auth&&!await ask("這台裝置有一份還沒寫完的作答，開始新的會蓋掉它。要繼續嗎？"))return;startNew()};
+$("#resume").onclick=()=>{rec=ls.get("c36.draft",null);location.hash=rec?.done?"result":"quiz"};
+$("#myrecs").onclick=()=>location.hash="records";
+$("#recNew").onclick=startNew;$("#recHome").onclick=()=>location.hash="";
+window.addEventListener("hashchange",route);
+setupGoogle();route();
+}
 </script>
-<!-- pv-counter-3minstest -->
 <div id="pv-counter" style="text-align:center;padding:14px 16px 20px;font-size:0.8rem;color:#8a8a8a;font-family:system-ui,-apple-system,sans-serif;" hidden></div>
 <script>
 (function(){
   var el=document.getElementById('pv-counter'); if(!el) return;
-  var host=(location.hostname.split('.')[0]||'site');
-  var slug=(location.pathname.replace(/\.html?$/i,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'index');
-  var key=(host+'_'+slug).replace(/[^A-Za-z0-9_-]/g,'').slice(0,64);
-  var SELF='https://counter.3minstest.com/'+key, FB='https://api.counterapi.dev/v1/3minstest/'+key;
+  var key='questions_chakra36';
+  var SELF='https://counter.3minstest.com/'+key;
   var ck='pv_'+key, counted=false; try{counted=sessionStorage.getItem(ck)==='1';}catch(e){}
-  var suf=counted?'':'/up';
-  function ok(d){ if(d&&typeof d.count==='number'){ el.textContent='\u{1F441}️ 本頁瀏覽 '+Number(d.count).toLocaleString()+' 次'; el.hidden=false; try{if(!counted)sessionStorage.setItem(ck,'1');}catch(e){} return true;} throw 0; }
-  fetch(SELF+suf).then(function(r){return r.json();}).then(ok).catch(function(){
-    fetch(FB+suf).then(function(r){return r.json();}).then(ok).catch(function(){});
-  });
+  fetch(SELF+(counted?'':'/up')).then(function(r){return r.json();}).then(function(d){
+    if(d&&typeof d.count==='number'){ el.textContent='本頁瀏覽 '+Number(d.count).toLocaleString()+' 次'; el.hidden=false; try{if(!counted)sessionStorage.setItem(ck,'1');}catch(e){} }
+  }).catch(function(){});
 })();
 </script>
 </body>
