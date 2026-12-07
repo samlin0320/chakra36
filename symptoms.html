@@ -43,6 +43,8 @@ h1{font-size:1.6rem;margin:4px 0 6px;line-height:1.3}
 .num{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .num .chip{border-radius:10px;padding:7px 0;text-align:center}
 .num .chip.o{grid-column:1/-1}
+.sub{font-size:.82rem;color:var(--mute);font-weight:700;margin:10px 0 5px}
+.cats .sub:first-child{margin-top:2px}
 input[type=text],textarea,select{width:100%;margin-top:8px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfc;color:var(--ink);font:inherit;font-size:.95rem}
 textarea{resize:vertical;min-height:70px}
 input.oth{border-color:var(--ac);background:#fff}
@@ -126,7 +128,15 @@ const SECS=[
  {ic:"P",t:"誘發因素 Provocation",d:"什麼情況下會發生？（可複選）",items:[
   {g:"P",m:1,opts:["活動／運動後","吃東西後","睡醒時","壓力／情緒","受傷或跌倒","換季／受涼","沒有明顯原因"],oph:"例：久坐之後、喝酒後"}]},
  {ic:"Q",t:"症狀性質 Quality",d:"是哪一種感覺？（可複選）",items:[
-  {g:"Q",m:1,opts:["尖銳刺痛","悶痛／壓迫","脹痛","灼熱感","痠痛","麻木／刺麻","暈眩","搔癢"],oph:"例：抽痛、像被綁住、喘不過氣"},
+  {g:"Q",m:1,cats:[
+   ["疼痛",["尖銳刺痛","悶痛／壓迫","脹痛","痠痛","抽痛","跳痛","撕裂痛","刀割痛","鈍痛"]],
+   ["緊繃／沉重",["緊繃感","僵硬感","沉重感","下墜感"]],
+   ["麻與異樣感",["麻木／刺麻","麻感","針刺感","電擊感","像螞蟻爬","搔癢"]],
+   ["冷熱",["灼熱感","冷感","發涼","發熱","烘熱感"]],
+   ["頭暈／平衡",["暈眩","天旋地轉","站不穩"]],
+   ["呼吸",["喘不過氣","吸不到氣"]],
+   ["腸胃",["噁心","想吐","反胃"]],
+   ["全身",["疲倦","無力感"]]],oph:"例：像被綁住、說不上來的怪"},
   {f:"qx",ph:"最主要的不舒服（例：頭痛、胸悶、咳嗽）"}]},
  {ic:"R",t:"部位與擴散 Region",d:"在哪裡？有沒有跑到別處？（可複選）",items:[
   {g:"R",m:1,opts:["頭部","頸肩","胸部","腹部","背腰","手臂","腿腳","會擴散到別處","位置固定"],oph:"例：右膝內側、全身"},
@@ -158,6 +168,9 @@ const OTH="__o";
 function itemHTML(it){
  if(it.f)return it.area?`<textarea id="${it.f}" rows="2" placeholder="${esc(it.ph)}"></textarea>`:`<input type="text" id="${it.f}" placeholder="${esc(it.ph)}" autocomplete="off"${it.num?' inputmode="numeric"':""}>`;
  const q=it.q?`<div class="q">${esc(it.q)}${it.m?"（可複選）":""}</div>`:"";
+ const chip=o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`;
+ const oc=`<button type="button" class="chip o" aria-pressed="false" data-v="${OTH}">其他…</button>`,oi=`<input type="text" class="oth" id="o_${it.g}" placeholder="其他（自行填寫）：${esc(it.oph||"")}" maxlength="160" autocomplete="off" hidden>`;
+ if(it.cats)return `${q}<div class="cats" data-k="${it.g}"${it.m?' data-m="1"':""} role="group">${it.cats.map(([l,o])=>`<div class="sub">${esc(l)}</div><div class="chips">${o.map(chip).join("")}</div>`).join("")}<div class="chips" style="margin-top:10px">${oc}</div></div>${oi}`;
  const chips=it.opts.map(o=>`<button type="button" class="chip" aria-pressed="false" data-v="${esc(o)}">${esc(o)}</button>`).join("");
  return `${q}<div class="${it.num?"num":"chips"}" data-k="${it.g}"${it.m?' data-m="1"':""} role="group">${chips}<button type="button" class="chip o" aria-pressed="false" data-v="${OTH}">其他…</button></div><input type="text" class="oth" id="o_${it.g}" placeholder="其他（自行填寫）：${esc(it.oph||"")}" maxlength="160" autocomplete="off" hidden>`;
 }
@@ -170,7 +183,7 @@ function sync(k){const cur=SEL[k]||[];document.querySelectorAll(`[data-k="${k}"]
 function val(k){return (SEL[k]||[]).map(v=>v===OTH?(F("o_"+k)||"其他"):v)}
 document.addEventListener("click",e=>{
  const b=e.target.closest(".chip");if(!b)return;
- const box=b.parentElement,k=box.dataset.k,m=box.dataset.m==="1",v=b.dataset.v,cur=SEL[k]||[],on=cur.includes(v);
+ const box=b.closest("[data-k]"),k=box.dataset.k,m=box.dataset.m==="1",v=b.dataset.v,cur=SEL[k]||[],on=cur.includes(v);
  SEL[k]=m?(on?cur.filter(x=>x!==v):[...cur,v]):(on?[]:[v]);
  sync(k);
  if(v===OTH&&!on)$("#o_"+k).focus();
