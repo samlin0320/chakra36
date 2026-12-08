@@ -741,6 +741,7 @@
     <p>沒有標準答案，也沒有好壞——這是你看世界的方式</p>
   </div>
   <div class="result-grid" id="result-grid"></div>
+  <div class="acct-save" data-kind="sanguan" data-title="三觀檢測" data-from="#result-title, #result-grid"></div>
   <div class="retry-row">
     <button class="retry-btn" onclick="restart()">重新測驗</button>
   </div>
@@ -754,6 +755,7 @@
     <div class="vs-names" id="vs-names"></div>
   </div>
   <div class="result-grid" id="compare-grid"></div>
+  <div class="acct-save" data-kind="sanguan-compare" data-title="三觀對照" data-from="#vs-names, #compare-grid"></div>
   <div class="retry-row">
     <button class="retry-btn" onclick="restart()">重新測驗</button>
   </div>
@@ -1408,5 +1410,6 @@ function startSecond() {
   });
 })();
 </script>
+<script src="account.js" defer></script>
 </body>
 </html>

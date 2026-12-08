@@ -122,6 +122,8 @@ input.oth{border-color:var(--ac);background:#fff}
  <div class="ibx" id="ibx" hidden><p class="tip" id="imgTip"></p><img id="pimg" alt="診前整理摘要圖片"><a class="btn" id="dl" download="看診前症狀整理.png"><span class="ic" style="background:#0e7490">⇩</span>下載圖片</a><button class="btn" id="shImg" type="button" hidden><span class="ic" style="background:#475569">⇪</span>分享圖片</button></div>
 </section>
 
+<div class="acct-save" data-kind="symptoms" data-title="看診前症狀整理" data-text="acctText" data-link="acctLink" style="--acct-ac:#0e7490"></div>
+
 <button class="btn rs" id="rs" type="button">↺ 清除重新填寫</button>
 <p class="note">填寫內容只存在你這台裝置的瀏覽器裡（自動暫存，下次打開還在），不會上傳伺服器。「分享連結」會把內容編碼在網址 # 後面，只有收到連結的人看得到。傳到 Telegram、LINE、Email 時，內容會交給那個 App。<br>本工具只協助整理症狀，不提供診斷。欄位架構參考 <a href="https://www.bab-eap.com.tw/training/symptom-checklist" target="_blank" rel="noopener">寶安倍醫療溝通〈看診前症狀整理 OPQRST〉</a>。</p>
 </main>
@@ -283,6 +285,8 @@ function update(){
  clearTimeout(linkTimer);linkTimer=setTimeout(async()=>{try{LINK=PAGE+"#d="+await pack(st)}catch{LINK=PAGE}refresh()},120);
 }
 
+window.acctText=()=>TXT;window.acctLink=()=>LINK;
+
 /* ── 分享連結：內容壓縮後放在網址 # 後面，不經伺服器 ── */
 async function pack(obj){
  let b=new TextEncoder().encode(JSON.stringify(obj)),fl="j";
@@ -433,5 +437,6 @@ $("#rs").addEventListener("click",()=>{
   });
 })();
 </script>
+<script src="account.js" defer></script>
 </body>
 </html>

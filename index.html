@@ -97,12 +97,13 @@
   footer a:hover { text-decoration: underline; }
 </style>
 </head>
-<body>
+<body style="--acct-ac:#9333ea">
   <header class="hero">
     <div class="badge">3 MINS TEST · 認識自己</div>
     <h1>3 分鐘測驗中心</h1>
     <p>用最短的時間，探索你的內在能量、關係需求與天賦方向。所有測驗皆可匯出與分享。</p>
     <a class="channel-link" href="https://t.me/sam00may" target="_blank" rel="noopener">📡 加入頻道 · t.me/sam00may</a>
+    <div class="acct-bar"></div>
   </header>
 
   <main class="tests">
@@ -170,6 +171,8 @@
     </a>
   </main>
 
+  <div style="padding:0 24px 48px"><section id="records" class="acct-records"></section></div>
+
   <footer>
     3 分鐘測驗中心　·　© <span id="y"></span><br>
     📡 更多內容請訂閱：<a href="https://t.me/sam00may" target="_blank">t.me/sam00may</a>
@@ -192,5 +195,6 @@
   });
 })();
 </script>
+<script src="account.js" defer></script>
 </body>
 </html>
