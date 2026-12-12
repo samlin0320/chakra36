@@ -456,6 +456,13 @@
     .result-card { padding: 20px 18px; }
     .q-text { font-size: 1.05rem; }
   }
+  .share-box{max-width:760px;margin:24px auto 0;color:#16232a}
+  @media print{
+    body{background:#fff!important}
+    *{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+    .screen:not(.active),.retry-row,.acct-save,.share-box,#pv-counter,#shared-note,.copy-small{display:none!important}
+    .result-card{border:1px solid #999!important;break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -509,6 +516,7 @@
   </div>
   <div class="result-grid" id="result-grid"></div>
   <div class="acct-save" data-kind="partner" data-title="天選伴侶算法" data-from="#result .result-hero h2, #result-grid"></div>
+  <section class="share-box" id="share-partner" hidden></section>
   <div class="retry-row">
     <button class="retry-btn" onclick="restart()">重新測驗</button>
   </div>
@@ -635,6 +643,7 @@ const questions = [
 // STATE
 // ─────────────────────────────────────────
 let current = 0;
+const escPartner = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const answers = new Array(10).fill(null);
 const customTexts = new Array(10).fill(''); // 儲存「其他」自填內容
 
@@ -694,7 +703,7 @@ function renderQ(idx) {
     <textarea class="other-textarea" id="other-textarea"
       placeholder="請填入你的想法或情況…"
       maxlength="300"
-    >${customTexts[idx]}</textarea>
+    >${escPartner(customTexts[idx])}</textarea>
     <div class="other-hint">此欄內容會顯示在你的說明書中，不影響算法分析。</div>
   `;
   wrap.appendChild(otherWrap);
@@ -784,7 +793,7 @@ function showResult() {
   // 收集所有「其他」自填內容，最後在說明書附上
   const customEntries = questions.map((q, i) =>
     a[i] === 4 && customTexts[i].trim()
-      ? { dim: q.dim, icon: q.icon, text: customTexts[i].trim() }
+      ? { dim: q.dim, icon: q.icon, text: escPartner(customTexts[i].trim()) }
       : null
   ).filter(Boolean);
 
@@ -1036,6 +1045,34 @@ function copyPrompt() {
   function ok(d){ if(d&&typeof d.count==='number'){ el.textContent='\u{1F441}️ 本頁瀏覽 '+Number(d.count).toLocaleString()+' 次'; el.hidden=false; try{if(!counted)sessionStorage.setItem(ck,'1');}catch(e){} return true;} throw 0; }
   fetch(SELF+suf).then(function(r){return r.json();}).then(ok).catch(function(){
     fetch(FB+suf).then(function(r){return r.json();}).then(ok).catch(function(){});
+  });
+})();
+</script>
+<script src="share-kit.js"></script>
+<script src="site-share.js"></script>
+<script>
+/* 分享方式（ShareKit）＋分享連結還原 2026-12-12 */
+(function () {
+  const dimOf = i => (questions[i] && questions[i].dim) || ('第' + (i + 1) + '題');
+  const own = () => customTexts.map((t, i) => answers[i] === 4 && t && t.trim() ? '・' + dimOf(i) + '：' + t.trim() : '').filter(Boolean).join('\n');
+  const cards = () => SiteShare.cards('#result-grid', '#prompt-callout');
+  function mountShare() {
+    SiteShare.mount('#share-partner', {
+      title: '天選伴侶說明書', accent: '#a855f7', imageSubtitle: '天選伴侶算法',
+      getText: () => { const o = own(); return ['💞 我的天選伴侶說明書', '', cards().text, o ? '\n我自己補充的：\n' + o : ''].join('\n').trim(); },
+      getShortText: () => ['💞 我的天選伴侶說明書', cards().short].join('\n'),
+      rows: () => cards().rows,
+      getState: () => ({ v: 1, a: answers.slice(), t: customTexts.map(t => String(t || '').slice(0, 300)) })
+    }).update();
+  }
+  const orig = showResult;
+  showResult = function () { orig.apply(this, arguments); mountShare(); };
+  ShareKit.readLink().then(st => {
+    if (!st || !Array.isArray(st.a) || st.a.length !== answers.length) return;
+    if (!st.a.every(v => Number.isInteger(v) && v >= 0 && v <= 4)) return;
+    st.a.forEach((v, i) => { answers[i] = v; customTexts[i] = String((st.t || [])[i] || '').slice(0, 300); });
+    showResult();
+    SiteShare.sharedNote('#result .result-hero', '這是朋友分享給你的天選伴侶結果。');
   });
 })();
 </script>

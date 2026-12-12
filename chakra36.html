@@ -591,25 +591,20 @@ async function makeShare(r){
  let link=shareCache[key],via="server";
  if(!link){try{const j=await api("/c36/share",{method:"POST",body:{snapshot:snap},anon:true,timeout:6000});link=PAGE_URL+"#s="+j.id}catch{link=await packLocal(snap);via="local"}shareCache[key]=link}
  btn.disabled=false;btn.textContent="重新建立";
- const T=l=>encodeURIComponent(shareText(r,name,link,l).text),full=shareText(r,name,link).text,subj=encodeURIComponent(`${name||"我"}的 36 個問題`);
- const mailFull=shareText(r,name,link,{enc:7000});
- const ch=[
-  navigator.share?`<button class="btn" id="shNative"><span class="ic" style="background:#555">⇪</span>分享完整結果到 App</button>`:"",
-  `<a class="btn" target="_blank" rel="noopener" href="https://line.me/R/share?text=${T({chars:4800})}"><span class="ic" style="background:#06c755">L</span>LINE</a>`,
-  `<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${T({chars:3800})}"><span class="ic" style="background:#229ed9">TG</span>Telegram</a>`,
-  `<a class="btn" href="mailto:?subject=${subj}&body=${encodeURIComponent(mailFull.text)}"><span class="ic" style="background:#8a6d3b">@</span>Email</a>`,
-  `<a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&su=${subj}&body=${T({enc:7000})}"><span class="ic" style="background:#d93025">G</span>Gmail</a>`,
-  `<button class="btn" id="shCopy"><span class="ic" style="background:#3d4180">⧉</span>複製全文</button>`,
-  `<button class="btn" id="shTxt"><span class="ic" style="background:#3d4180">↓</span>下載文字檔</button>`,
-  `<button class="btn" id="shPrint"><span class="ic" style="background:#3d4180">⎙</span>列印／存 PDF</button>`].join("");
- $("#shOut").innerHTML=`<div class="chan">${ch}</div><p class="linkbox">完整結果網頁：<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.length>90?link.slice(0,90)+"…":link)}</a>　<button id="shLink" style="min-height:34px;padding:0 12px;font-size:14px">複製網址</button></p>
-  <p class="note" style="margin:4px 0 0">${via==="server"?"收到的人打開網頁就能看到完整的 36 題題目與答案。":"分享伺服器暫時連不上，改用把答案直接放在網址裡的長連結，一樣能看到完整內容。"}Email 因為網址長度有限制，答案較多時只帶前幾題加網頁連結；要整份放進信裡，請按「複製全文」後貼上。</p>`;
- const copy=async(t,msg)=>{try{await navigator.clipboard.writeText(t);toast(msg)}catch{toast("複製失敗，請長按選取")}};
- $("#shCopy").onclick=()=>copy(full,"已複製完整題目與答案");
- $("#shLink").onclick=()=>copy(link,"已複製網址");
- $("#shPrint").onclick=()=>window.print();
+ const full=shareText(r,name,link).text;
+ $("#shOut").innerHTML=`<div id="shKit"></div><div class="chan" style="margin-top:10px"><button class="btn" id="shTxt"><span class="ic" style="background:#3d4180">↓</span>下載文字檔</button></div><p class="linkbox">完整結果網頁：<a href="${esc(link)}" target="_blank" rel="noopener">${esc(link.length>90?link.slice(0,90)+"…":link)}</a>　<button id="shLink" style="min-height:34px;padding:0 12px;font-size:14px">複製網址</button></p>
+  <p class="note" style="margin:4px 0 0">${via==="server"?"收到的人打開網頁就能看到完整的 36 題題目與答案。":"分享伺服器暫時連不上，改用把答案直接放在網址裡的長連結，一樣能看到完整內容。"}LINE、Email 等因為網址長度有限制，答案較多時只帶前幾題加網頁連結；要整份傳出去，請按「複製摘要文字」或「系統分享」。</p>`;
+ const cut=(t,n)=>{t=String(t||"").replace(/\s+/g," ").trim();return t.length>n?t.slice(0,n)+"…":t};
+ const answered=QUESTIONS.filter(q=>filled(r,q).length);
+ SiteShare.mount("#shKit",{
+  title:`${name||"我"}的 36 個問題`,fileName:`36個問題_${name||"作答"}`,accent:"#a16207",imageSubtitle:`已回答 ${score(r).answered} / 36 題`,
+  getText:()=>shareText(r,name,null).text,
+  getShortText:()=>shareText(r,name,null,{enc:6000}).text,
+  getLink:()=>link,linkLabel:"完整結果網頁：",linkHint:"對方打開就能看到完整 36 題",
+  rows:()=>[...answered.slice(0,12).map(q=>["Q"+q.n,cut(filled(r,q).map(([k])=>r.answers[q.n][k]).join("／"),70)]),...(answered.length>12?[["",`…還有 ${answered.length-12} 題，完整內容請開分享連結`]]:[])]
+ });
+ $("#shLink").onclick=()=>ShareKit.copy(link,"已複製網址");
  $("#shTxt").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([full],{type:"text/plain;charset=utf-8"}));a.download=`36個問題_${name||"作答"}.txt`;document.body.append(a);a.click();a.remove()};
- if($("#shNative"))$("#shNative").onclick=async()=>{try{await navigator.share({title:`${name||"我"}的 36 個問題`,text:full})}catch{}};
 }
 
 /* ───────── 匯入答案（貼連結／貼資料） ───────── */
@@ -742,5 +737,7 @@ setupGoogle();route();
   }).catch(function(){});
 })();
 </script>
+<script src="share-kit.js"></script>
+<script src="site-share.js"></script>
 </body>
 </html>

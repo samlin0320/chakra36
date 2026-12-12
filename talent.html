@@ -581,6 +581,13 @@
     .footer-actions .btn { width: 100%; justify-content: center; }
     .report-section { padding: 22px 18px; }
   }
+  .share-box{max-width:760px;margin:24px auto 0;color:#16232a}
+  @media print{
+    body{background:#fff!important}
+    *{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+    .screen:not(.active),.acct-save,.share-box,#pv-counter,#shared-note,.footer-actions,.copy-row,.ai-links,.stars,#toast{display:none!important}
+    .report-section{break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -711,6 +718,7 @@
   </div>
 
   <div class="acct-save" data-kind="talent" data-title="天選職業" data-from="#answerList, #insights, #promptBox"></div>
+  <section class="share-box" id="share-talent" hidden></section>
 
   <div class="footer-actions">
     <button class="btn btn-secondary" onclick="restart()">🔄 重新作答</button>
@@ -1109,6 +1117,34 @@ document.addEventListener('keydown', (e) => {
   function ok(d){ if(d&&typeof d.count==='number'){ el.textContent='\u{1F441}️ 本頁瀏覽 '+Number(d.count).toLocaleString()+' 次'; el.hidden=false; try{if(!counted)sessionStorage.setItem(ck,'1');}catch(e){} return true;} throw 0; }
   fetch(SELF+suf).then(function(r){return r.json();}).then(ok).catch(function(){
     fetch(FB+suf).then(function(r){return r.json();}).then(ok).catch(function(){});
+  });
+})();
+</script>
+<script src="share-kit.js"></script>
+<script src="site-share.js"></script>
+<script>
+/* 分享方式（ShareKit）＋分享連結還原 2026-12-12 */
+(function () {
+  const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : (t || '（未填）'); };
+  const ins = () => SiteShare.clean(document.getElementById('insights').innerText);
+  function mountShare() {
+    SiteShare.mount('#share-talent', {
+      title: '天選職業原料庫', accent: '#d97706', imageSubtitle: '我的 10 個答案',
+      getText: () => ['🧭 我的天選職業原料庫', '', '── 我的 10 個答案 ──',
+        ...QUESTIONS.map((q, i) => 'Q' + (i + 1) + ' · ' + q.angle + '\n' + (String(answers[i] || '').trim() || '（未填）') + '\n'),
+        '── 初步觀察 ──', ins()].join('\n'),
+      getShortText: () => ['🧭 我的天選職業原料庫', ...QUESTIONS.map((q, i) => 'Q' + (i + 1) + '：' + cut(answers[i], 50))].join('\n'),
+      rows: () => QUESTIONS.map((q, i) => ['Q' + (i + 1), cut(answers[i], 90)]),
+      getState: () => ({ v: 1, a: answers.map(a => String(a || '').slice(0, 2000)) })
+    }).update();
+  }
+  const orig = generateReport;
+  generateReport = function () { orig.apply(this, arguments); mountShare(); };
+  ShareKit.readLink().then(st => {
+    if (!st || !Array.isArray(st.a) || st.a.length !== 10) return;
+    answers = st.a.map(a => String(a || '').slice(0, 2000));
+    generateReport();
+    SiteShare.sharedNote('#report .report-section', '這是朋友分享給你的天選職業答案。');
   });
 })();
 </script>

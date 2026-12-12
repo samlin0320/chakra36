@@ -656,6 +656,13 @@
     .q-text { font-size: 1.05rem; }
     .diff-pair { grid-template-columns: 1fr; }
   }
+  .share-box{max-width:760px;margin:24px auto 0;color:#16232a}
+  @media print{
+    body{background:#fff!important}
+    *{color:#000!important;-webkit-text-fill-color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}
+    .screen:not(.active),.retry-row,.acct-save,.share-box,#pv-counter,#shared-note,.invite-btn-row,.back-home{display:none!important}
+    .result-card{border:1px solid #999!important;break-inside:avoid}
+  }
 </style>
 </head>
 <body>
@@ -742,6 +749,7 @@
   </div>
   <div class="result-grid" id="result-grid"></div>
   <div class="acct-save" data-kind="sanguan" data-title="三觀檢測" data-from="#result-title, #result-grid"></div>
+  <section class="share-box" id="share-sanguan" hidden></section>
   <div class="retry-row">
     <button class="retry-btn" onclick="restart()">重新測驗</button>
   </div>
@@ -756,6 +764,7 @@
   </div>
   <div class="result-grid" id="compare-grid"></div>
   <div class="acct-save" data-kind="sanguan-compare" data-title="三觀對照" data-from="#vs-names, #compare-grid"></div>
+  <section class="share-box" id="share-compare" hidden></section>
   <div class="retry-row">
     <button class="retry-btn" onclick="restart()">重新測驗</button>
   </div>
@@ -1407,6 +1416,51 @@ function startSecond() {
   function ok(d){ if(d&&typeof d.count==='number'){ el.textContent='\u{1F441}️ 本頁瀏覽 '+Number(d.count).toLocaleString()+' 次'; el.hidden=false; try{if(!counted)sessionStorage.setItem(ck,'1');}catch(e){} return true;} throw 0; }
   fetch(SELF+suf).then(function(r){return r.json();}).then(ok).catch(function(){
     fetch(FB+suf).then(function(r){return r.json();}).then(ok).catch(function(){});
+  });
+})();
+</script>
+<script src="share-kit.js"></script>
+<script src="site-share.js"></script>
+<script>
+/* 分享方式（ShareKit）2026-12-12：個人結果用「邀請對照連結」；對照結果可用連結還原 */
+(function () {
+  const nm = () => (myName ? myName + ' 的' : '我的');
+  const one = () => SiteShare.cards('#result-grid', '.invite-card');
+  const two = () => SiteShare.cards('#compare-grid', '.invite-card');
+  const vs = () => SiteShare.clean(document.getElementById('vs-names').innerText).replace(/\s*×\s*/, ' × ');
+  let cmp = null;
+  function mountSingle() {
+    SiteShare.mount('#share-sanguan', {
+      title: '三觀檢測', accent: '#0284c7', imageSubtitle: nm() + '三觀畫像',
+      getText: () => ['🌍 ' + nm() + '三觀畫像', '', one().text, '', '想知道我們的三觀合不合？打開下面的連結作答，就能看到我們 14 題的逐題對照。'].join('\n'),
+      getShortText: () => ['🌍 ' + nm() + '三觀畫像', one().short, '', '打開下面的連結作答，就能看到我們的三觀對照。'].join('\n'),
+      rows: () => one().rows,
+      getLink: () => location.origin + location.pathname + '?c=' + encodeResult(myName, answers),
+      linkLabel: '來測測我們的三觀合不合：', linkHint: '對方打開作答後，就能看到你們的對照'
+    }).update();
+  }
+  function mountCompare() {
+    SiteShare.mount('#share-compare', {
+      title: '三觀對照', accent: '#db2777', hashKey: 'cmp', imageSubtitle: vs(),
+      getText: () => ['💞 三觀對照：' + vs(), '', two().text].join('\n'),
+      getShortText: () => ['💞 三觀對照：' + vs(), two().short].join('\n'),
+      rows: () => two().rows,
+      getState: () => cmp,
+      linkLabel: '完整對照結果：', linkHint: '對方打開就能看到這份對照'
+    }).update();
+  }
+  const o1 = showResult, o2 = showCompare;
+  showResult = function () { o1.apply(this, arguments); mountSingle(); };
+  showCompare = function (me, other) {
+    cmp = { v: 1, m: encodeResult(me.n, me.a), o: encodeResult(other.n, other.a) };
+    o2.apply(this, arguments); mountCompare();
+  };
+  ShareKit.readLink('cmp').then(st => {
+    if (!st || !st.m || !st.o) return;
+    const me = decodeResult(String(st.m)), other = decodeResult(String(st.o));
+    if (!me || !other) return;
+    showCompare(me, other);
+    SiteShare.sharedNote('#compare .result-hero', '這是朋友分享給你的三觀對照結果。');
   });
 })();
 </script>
