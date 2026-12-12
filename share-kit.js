@@ -1,5 +1,5 @@
 /*!
- * ShareKit「分享方式」元件 v2（2026-12-12：加 getLink、getShortText）
+ * ShareKit「分享方式」元件 v2.1（2026-12-12：加 getLink、getShortText；各管道網址自動縮到長度上限內，修 Telegram 400）
  * 來源：https://questions.3minstest.com/symptoms.html 的「分享方式」區塊，原樣抽出、改成通用版。
  * 功能（全部保留，不可刪減）：
  *   依裝置自動偵測（iPhone／iPad、Android、Windows、Mac、Chromebook、Linux）＋「切換」下拉選單
@@ -149,6 +149,21 @@
     var full = function () { return TXT + "\n\n" + label() + LINK; };
     var short = function () { return (SHORT || TXT) + "\n\n" + label() + LINK; };
     var subj = function () { return T + " " + dstr(); };
+    /* 各管道網址長度上限（2026-12-12 實測：Telegram 超過約 4,100 字元回 400；LINE 約 8,000～12,000 之間回 414） */
+    var MAXURL = { tg: 4000, line: 7500, sms: 7500, wa: 7500, mail: 7500, gmail: 7500 };
+    var NOTE = "…（內容較長，完整版請開連結）";
+    /* 組出不超過上限的網址：body 從尾端截短並加註記；tail（連結）放不下時改用本頁網址 */
+    function fit(pre, body, tail, max, post) {
+      post = post || "";
+      var u = function (b, t) { return pre + enc(b + t) + post; };
+      if (u(body, tail).length <= max) return u(body, tail);
+      if (tail && u(NOTE, tail).length > max) tail = tail.replace(LINK, PAGE);
+      var ch = Array.from(body), lo = 0, hi = ch.length;
+      while (lo < hi) { var m = (lo + hi + 1) >> 1; if (u(ch.slice(0, m).join("") + NOTE, tail).length <= max) lo = m; else hi = m - 1; }
+      return u(ch.slice(0, lo).join("") + NOTE, tail);
+    }
+    var body = function () { return SHORT || TXT; };
+    var tailL = function () { return "\n\n" + label() + LINK; };
 
     var ACTS = {
       native: { ic: "⇪", c: "#475569",
@@ -157,14 +172,14 @@
         ok: function () { return !!navigator.share; },
         run: async function () { try { await navigator.share({ title: T, text: full() }); } catch (e) {} } },
       img: { ic: "▣", c: AC, l: "分享摘要圖片", s: "傳給家人或存到相簿", ok: fileOK, run: function () { shareImage(); } },
-      line: { ic: "L", c: "#06c755", l: "LINE", s: "傳給家人、朋友", href: function () { return "https://line.me/R/share?text=" + enc(short()); } },
-      tg: { ic: "TG", c: "#229ed9", l: "Telegram", s: "傳給聯絡人或存到「儲存的訊息」", href: function () { return "https://t.me/share/url?url=" + enc(LINK) + "&text=" + enc(SHORT || TXT); } },
-      sms: { ic: "✉", c: "#16a34a", l: "簡訊", s: "用手機簡訊傳送", href: function () { return (OS === "ios" ? "sms:&body=" : "sms:?body=") + enc(short()); } },
-      wa: { ic: "W", c: "#25d366", l: "WhatsApp", s: "", href: function () { return "https://wa.me/?text=" + enc(short()); } },
+      line: { ic: "L", c: "#06c755", l: "LINE", s: "傳給家人、朋友", href: function () { return fit("https://line.me/R/share?text=", body(), tailL(), MAXURL.line); } },
+      tg: { ic: "TG", c: "#229ed9", l: "Telegram", s: "傳給聯絡人或存到「儲存的訊息」", href: function () { var L = enc(LINK).length > 3600 ? PAGE : LINK; return fit("https://t.me/share/url?url=" + enc(L) + "&text=", body(), "", MAXURL.tg); } },
+      sms: { ic: "✉", c: "#16a34a", l: "簡訊", s: "用手機簡訊傳送", href: function () { return fit(OS === "ios" ? "sms:&body=" : "sms:?body=", body(), tailL(), MAXURL.sms); } },
+      wa: { ic: "W", c: "#25d366", l: "WhatsApp", s: "", href: function () { return fit("https://wa.me/?text=", body(), tailL(), MAXURL.wa); } },
       mail: { ic: "@", c: "#8a6d3b", l: "Email", s: function () { return MOBILE() ? "用手機的郵件 App" : "用電腦預設的郵件程式"; },
-        href: function () { return "mailto:?subject=" + enc(subj()) + "&body=" + enc(short()); } },
+        href: function () { return fit("mailto:?subject=" + enc(subj()) + "&body=", body(), tailL(), MAXURL.mail); } },
       gmail: { ic: "G", c: "#d93025", l: "Gmail 網頁版", s: "在瀏覽器開新郵件",
-        href: function () { return "https://mail.google.com/mail/?view=cm&fs=1&su=" + enc(subj()) + "&body=" + enc(short()); } },
+        href: function () { return fit("https://mail.google.com/mail/?view=cm&fs=1&su=" + enc(subj()) + "&body=", body(), tailL(), MAXURL.gmail); } },
       dl: { ic: "⇩", c: AC, l: function () { return MOBILE() ? "產生圖片" : "下載圖片 PNG"; }, s: function () { return MOBILE() ? "長按圖片即可儲存" : "存檔後可列印或傳送"; }, run: function () { showImage(); } },
       print: { ic: "⎙", c: "#334155", l: "列印／存成 PDF", s: "只印出摘要", run: function () { global.print(); } },
       copy: { ic: "⧉", c: "#64748b", l: "複製摘要文字", s: "貼到任何地方", run: function () { copy(TXT, "摘要已複製"); } },

@@ -319,15 +319,22 @@ let OS=DEV.os;
 const MOBILE=()=>OS==="ios"||OS==="android";
 function fileOK(){try{return !!(navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array(1)],"a.png",{type:"image/png"})]}))}catch{return false}}
 const full=()=>TXT+"\n\n完整內容（可修改）："+LINK;
+/* 各管道網址長度上限（2026-12-12 實測：Telegram 超過約 4,100 字元回 400；LINE 約 8,000～12,000 之間回 414） */
+const MAXURL={tg:4000,line:7500,sms:7500,wa:7500,mail:7500,gmail:7500},NOTE="…（內容較長，完整版請開連結）";
+function fit(pre,body,tail,max){const u=(b,t)=>pre+enc(b+t);if(u(body,tail).length<=max)return u(body,tail);
+ if(tail&&u(NOTE,tail).length>max)tail=tail.replace(LINK,PAGE);
+ const ch=Array.from(body);let lo=0,hi=ch.length;while(lo<hi){const m=(lo+hi+1)>>1;if(u(ch.slice(0,m).join("")+NOTE,tail).length<=max)lo=m;else hi=m-1}
+ return u(ch.slice(0,lo).join("")+NOTE,tail)}
+const tailL=()=>"\n\n完整內容（可修改）："+LINK;
 const ACTS={
  native:{ic:"⇪",c:"#475569",l:()=>({ios:"系統分享",android:"系統分享",win:"Windows 分享",mac:"macOS 分享"}[OS]||"系統分享"),s:()=>({ios:"訊息、AirDrop、LINE、備忘錄…",android:"選擇要分享的 App",win:"傳到附近裝置或其他 App",mac:"AirDrop、訊息、備忘錄…"}[OS]||"選擇要分享的 App"),ok:()=>!!navigator.share,run:async()=>{try{await navigator.share({title:"看診前症狀整理",text:full()})}catch{}}},
  img:{ic:"▣",c:"#0e7490",l:"分享摘要圖片",s:"傳給家人或存到相簿",ok:fileOK,run:()=>shareImage()},
- line:{ic:"L",c:"#06c755",l:"LINE",s:"傳給家人、照顧者",href:()=>"https://line.me/R/share?text="+enc(full())},
+ line:{ic:"L",c:"#06c755",l:"LINE",s:"傳給家人、照顧者",href:()=>fit("https://line.me/R/share?text=",TXT,tailL(),MAXURL.line)},
  tg:{ic:"TG",c:"#229ed9",l:"Telegram",s:"傳給聯絡人或存到「儲存的訊息」",href:()=>tgURL()},
- sms:{ic:"✉",c:"#16a34a",l:"簡訊",s:"用手機簡訊傳送",href:()=>(OS==="ios"?"sms:&body=":"sms:?body=")+enc(full())},
- wa:{ic:"W",c:"#25d366",l:"WhatsApp",s:"",href:()=>"https://wa.me/?text="+enc(full())},
- mail:{ic:"@",c:"#8a6d3b",l:"Email",s:()=>MOBILE()?"用手機的郵件 App":"用電腦預設的郵件程式",href:()=>"mailto:?subject="+enc("看診前症狀整理 "+dstr())+"&body="+enc(full())},
- gmail:{ic:"G",c:"#d93025",l:"Gmail 網頁版",s:"在瀏覽器開新郵件",href:()=>"https://mail.google.com/mail/?view=cm&fs=1&su="+enc("看診前症狀整理 "+dstr())+"&body="+enc(full())},
+ sms:{ic:"✉",c:"#16a34a",l:"簡訊",s:"用手機簡訊傳送",href:()=>fit(OS==="ios"?"sms:&body=":"sms:?body=",TXT,tailL(),MAXURL.sms)},
+ wa:{ic:"W",c:"#25d366",l:"WhatsApp",s:"",href:()=>fit("https://wa.me/?text=",TXT,tailL(),MAXURL.wa)},
+ mail:{ic:"@",c:"#8a6d3b",l:"Email",s:()=>MOBILE()?"用手機的郵件 App":"用電腦預設的郵件程式",href:()=>fit("mailto:?subject="+enc("看診前症狀整理 "+dstr())+"&body=",TXT,tailL(),MAXURL.mail)},
+ gmail:{ic:"G",c:"#d93025",l:"Gmail 網頁版",s:"在瀏覽器開新郵件",href:()=>fit("https://mail.google.com/mail/?view=cm&fs=1&su="+enc("看診前症狀整理 "+dstr())+"&body=",TXT,tailL(),MAXURL.gmail)},
  dl:{ic:"⇩",c:"#0e7490",l:()=>MOBILE()?"產生圖片":"下載圖片 PNG",s:()=>MOBILE()?"長按圖片即可儲存":"存檔後可列印或傳送",run:()=>showImage()},
  print:{ic:"⎙",c:"#334155",l:"列印／存成 PDF",s:"只印出摘要",run:()=>print()},
  copy:{ic:"⧉",c:"#64748b",l:"複製摘要文字",s:"貼到任何地方",run:()=>copy(TXT,"摘要已複製")},
@@ -348,7 +355,7 @@ const TIPS={
  other:"可以複製文字、傳到 Telegram／LINE、寄 Email，或下載圖片。"
 };
 const lab=x=>typeof x==="function"?x():x;
-function tgURL(){return "https://t.me/share/url?url="+enc(LINK)+"&text="+enc(TXT)}
+function tgURL(){const L=enc(LINK).length>3600?PAGE:LINK;return fit("https://t.me/share/url?url="+enc(L)+"&text=",TXT,"",MAXURL.tg)}
 function renderActs(){
  $("#devName").textContent=(OS===DEV.os?"你的裝置："+DEV.name:"目前顯示："+$("#devSel").selectedOptions[0].textContent+" 的分享方式")+(DEV.inApp&&OS===DEV.os?`（在 ${DEV.inApp} 內建瀏覽器）`:"");
  $("#devTip").textContent=TIPS[OS]||TIPS.other;
