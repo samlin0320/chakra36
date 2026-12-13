@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Telegram 機器人管理</title>
+<style>
+  :root { --bg:#0a0a14; --surface:#14141f; --card:#1c1c2b; --accent:#c084fc; --text:#e2e8f0; --muted:#94a3b8; --border:#2d2d3f;
+          --ok:#34d399; --warn:#fbbf24; --bad:#f87171; --acct-ac:#7c3aed; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,'Microsoft JhengHei',sans-serif; line-height:1.55; min-height:100vh; }
+  .wrap { max-width:1180px; margin:0 auto; padding:24px 16px 60px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  h1 { font-size:1.5rem; font-weight:800; }
+  h1 small { display:block; font-size:.85rem; font-weight:400; color:var(--muted); }
+  .acct-bar { margin-top:0 !important; justify-content:flex-end !important; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px 18px; margin-top:18px; }
+  .summary { display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+  .big { font-size:1.35rem; font-weight:800; display:flex; align-items:center; gap:10px; }
+  .hosts { display:flex; flex-wrap:wrap; gap:10px; }
+  .host { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--border); border-radius:12px; background:var(--card); font-size:.9rem; }
+  .host small { color:var(--muted); }
+  .dot { width:12px; height:12px; border-radius:50%; flex:none; background:var(--muted); box-shadow:0 0 0 3px rgba(148,163,184,.15); }
+  .dot.ok { background:var(--ok); box-shadow:0 0 0 3px rgba(52,211,153,.18); }
+  .dot.warn { background:var(--warn); box-shadow:0 0 0 3px rgba(251,191,36,.18); }
+  .dot.bad { background:var(--bad); box-shadow:0 0 0 3px rgba(248,113,113,.2); }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
+  .chip { min-height:38px; padding:6px 14px; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--text); font:inherit; font-size:.9rem; cursor:pointer; }
+  .chip.on { border-color:var(--accent); background:rgba(192,132,252,.15); color:#f3e8ff; }
+  .spacer { flex:1; }
+  .muted { color:var(--muted); font-size:.85rem; }
+  label.auto { display:inline-flex; align-items:center; gap:6px; font-size:.88rem; color:var(--muted); cursor:pointer; }
+  .btn { min-height:40px; padding:7px 14px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:#7c3aed; border-color:#7c3aed; color:#fff; }
+  .btn.danger { color:#fecaca; border-color:rgba(248,113,113,.45); }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:14px; margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; }
+  .card.bad { border-color:rgba(248,113,113,.55); }
+  .card.warn { border-color:rgba(251,191,36,.45); }
+  .card-h { display:flex; align-items:flex-start; gap:10px; }
+  .card-h .dot { margin-top:6px; }
+  .card-h b { display:block; font-size:1.02rem; }
+  .card-h a { color:var(--accent); font-size:.88rem; text-decoration:none; }
+  .card-h a:hover { text-decoration:underline; }
+  .badge { margin-left:auto; flex:none; font-size:.75rem; padding:2px 8px; border-radius:999px; border:1px solid var(--border); color:var(--muted); }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:.88rem; }
+  dt { color:var(--muted); white-space:nowrap; }
+  dd { min-width:0; overflow-wrap:anywhere; }
+  .issue { font-size:.8rem; background:rgba(0,0,0,.25); border-radius:10px; padding:8px 10px; color:#cbd5e1; overflow-wrap:anywhere; max-height:5.2em; overflow:hidden; }
+  .issue .tag { display:inline-block; font-size:.72rem; padding:0 6px; border-radius:6px; margin-right:6px; }
+  .tag.fixed { background:rgba(52,211,153,.15); color:var(--ok); }
+  .tag.open { background:rgba(248,113,113,.15); color:var(--bad); }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; }
+  .msg { text-align:center; padding:40px 16px; color:var(--muted); }
+  .msg b { display:block; color:var(--text); font-size:1.1rem; margin-bottom:6px; }
+  .dlg { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; padding:14px; z-index:50; }
+  .dlg.on { display:flex; }
+  .dlg > div { background:var(--surface); border:1px solid var(--border); border-radius:16px; width:100%; max-width:980px; max-height:90vh; display:flex; flex-direction:column; overflow:hidden; }
+  .dlg header { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); }
+  .dlg header b { margin-right:auto; }
+  .dlg pre { flex:1; overflow:auto; padding:12px 16px; font:12.5px/1.55 ui-monospace,Consolas,monospace; white-space:pre-wrap; word-break:break-word; }
+  .dlg pre .w { color:var(--warn); } .dlg pre .e { color:var(--bad); }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; font-size:.82rem; color:var(--muted); margin-top:10px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  @media (max-width:420px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>🤖 Telegram 機器人管理<small>主機器人＋13 個角色機器人（P16 與 NAS）</small></h1>
+    <div class="acct-bar"></div>
+  </header>
+
+  <div id="view"><div class="panel msg"><b>載入中…</b></div></div>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+  <div>
+    <header>
+      <b id="dlg-title">紀錄</b>
+      <label class="auto"><input type="checkbox" id="only-bad"> 只看警告／錯誤</label>
+      <button class="btn" id="dlg-reload" type="button">重新載入</button>
+      <button class="btn" id="dlg-copy" type="button">複製</button>
+      <button class="btn primary" id="dlg-close" type="button">關閉</button>
+    </header>
+    <pre id="dlg-body"></pre>
+  </div>
+</div>
+
+<script src="account.js"></script>
+<script>
+(function () {
+  "use strict";
+  var view = document.getElementById("view");
+  var state = { data: null, filter: "all", busy: {}, timer: null, logBot: null, logLines: [] };
+  var HOST_NOTE = { P16: "ProArt P16（WSL HermesOld）", NAS: "Synology NAS（Container Manager）" };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toSec(v) { if (v == null || v === "") return null; if (typeof v === "number") return v; var t = Date.parse(v); return isNaN(t) ? null : t / 1000; }
+  function lineSec(line) { var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d):(\d\d)/.exec(line || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() / 1000 : null; }
+  function dur(sec) {
+    if (sec == null || sec < 0) return "—";
+    var d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+    return d ? d + " 天 " + h + " 小時" : h ? h + " 小時 " + m + " 分" : m + " 分鐘";
+  }
+  function ago(t) {
+    if (t == null) return "—";
+    var s = Date.now() / 1000 - t;
+    if (s < 60) return "剛剛"; if (s < 3600) return Math.floor(s / 60) + " 分鐘前"; if (s < 86400) return Math.floor(s / 3600) + " 小時前";
+    return Math.floor(s / 86400) + " 天前";
+  }
+  function clock(t) { var d = new Date(t * 1000); return (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+
+  function health(b) {
+    if (b.state !== "running") return "bad";
+    if (b.tg_state && b.tg_state !== "connected") return "bad";
+    if (b.token_ok === false) return "bad";
+    if ((b.err_1h || 0) > 0 || (b.warn_1h || 0) >= 3) return "warn";
+    return "ok";
+  }
+  var STATE_TXT = { running: "執行中", stopped: "已停止", exited: "已停止", failed: "失敗", starting: "啟動中", stopping: "停止中", restarting: "重新啟動中", created: "尚未啟動", paused: "暫停", unknown: "不明" };
+  var TG_TXT = { connected: "已連線", connecting: "連線中", disconnected: "已斷線", error: "錯誤" };
+
+  async function load(quiet) {
+    if (!window.Account || !Account.auth()) return renderLogin();
+    if (!quiet && !state.data) view.innerHTML = '<div class="panel msg"><b>讀取狀態中…</b>第一次大約要 5～15 秒</div>';
+    try {
+      state.data = await Account.api("/c36/bots/status", { timeout: 60000 });
+      state.err = "";
+    } catch (e) {
+      if (/權限/.test(e.message)) return renderNoAccess(e.message);
+      if (!Account.auth()) return renderLogin();
+      state.err = e.message;
+    }
+    render();
+  }
+
+  function renderLogin() {
+    state.data = null;
+    view.innerHTML = '<div class="panel msg"><b>請先登入</b>用右上角的 Google 帳號登入，只有管理員帳號能看到機器人狀態。</div>';
+  }
+  function renderNoAccess(m) { view.innerHTML = '<div class="panel msg"><b>' + esc(m) + '</b>請改用管理員的 Google 帳號登入。</div>'; }
+
+  function render() {
+    var d = state.data;
+    if (!d) { view.innerHTML = '<div class="panel msg"><b>讀不到狀態</b>' + esc(state.err || "") + '</div>'; return; }
+    var bots = d.bots || [], ok = 0, warn = 0, bad = 0;
+    bots.forEach(function (b) { var h = health(b); if (h === "ok") ok++; else if (h === "warn") warn++; else bad++; });
+    var total = bots.length + (d.hosts.NAS.ok ? 0 : 12);
+    var overall = bad || !d.hosts.NAS.ok ? "bad" : warn ? "warn" : "ok";
+    var head = overall === "ok" ? "全部正常：" + ok + "／" + total + " 個機器人都連上 Telegram"
+      : overall === "warn" ? ok + "／" + total + " 正常，" + warn + " 個最近有警告"
+      : (bad ? bad + " 個機器人有問題" : "") + (!d.hosts.NAS.ok ? (bad ? "，" : "") + "NAS 連不到" : "");
+
+    var hosts = ["P16", "NAS"].map(function (k) {
+      var h = d.hosts[k], cls = h.ok ? "ok" : "bad";
+      var n = bots.filter(function (b) { return b.host === k; }).length;
+      return '<div class="host"><span class="dot ' + cls + '"></span><div><b>' + k + '</b> · ' + (h.ok ? "gateway 通 · " + n + " 個機器人" : esc(h.error || "連不到")) +
+        '<br><small>' + HOST_NOTE[k] + (h.uptime ? " · 已開機 " + dur(h.uptime) : "") + '</small></div></div>';
+    }).join("");
+
+    var list = bots.filter(function (b) {
+      if (state.filter === "P16" || state.filter === "NAS") return b.host === state.filter;
+      if (state.filter === "issue") return health(b) !== "ok";
+      return true;
+    });
+    var order = { bad: 0, warn: 1, ok: 2 };
+    list.sort(function (a, b) { return order[health(a)] - order[health(b)] || (a.host === b.host ? 0 : a.host === "P16" ? -1 : 1) || a.id.localeCompare(b.id); });
+
+    var chips = [["all", "全部 " + bots.length], ["P16", "P16"], ["NAS", "NAS"], ["issue", "有問題 " + (warn + bad)]].map(function (c) {
+      return '<button class="chip' + (state.filter === c[0] ? " on" : "") + '" data-filter="' + c[0] + '" type="button">' + c[1] + '</button>';
+    }).join("");
+
+    view.innerHTML =
+      '<section class="panel">' +
+        '<div class="summary"><div class="big"><span class="dot ' + overall + '"></span>' + esc(head) + '</div><div class="hosts">' + hosts + '</div></div>' +
+        (state.err ? '<p class="muted" style="color:var(--bad);margin-top:8px">更新失敗：' + esc(state.err) + '（下面是上一次的狀態）</p>' : "") +
+        '<div class="tools">' + chips + '<span class="spacer"></span>' +
+          '<span class="muted">更新於 ' + clock(d.time) + '</span>' +
+          '<label class="auto"><input type="checkbox" id="auto"' + (state.timer ? " checked" : "") + '> 每 30 秒自動更新</label>' +
+          '<button class="btn" id="refresh" type="button">↻ 重新整理</button></div>' +
+        '<div class="legend"><span><i class="dot ok"></i>正常</span><span><i class="dot warn"></i>最近 1 小時有錯誤或較多警告（通常會自動恢復）</span><span>卡片下方灰框＝最近一次的問題紀錄</span><span><i class="dot bad"></i>停止、斷線或金鑰無效</span></div>' +
+      '</section>' +
+      '<div class="grid">' + (list.length ? list.map(card).join("") : '<div class="panel msg" style="grid-column:1/-1"><b>沒有符合的機器人</b></div>') + '</div>';
+  }
+
+  function card(b) {
+    var h = health(b), busy = state.busy[b.id];
+    var started = toSec(b.started);
+    var running = b.state === "running";
+    var issueT = lineSec(b.last_issue), fixed = issueT && ((b.last_connect && b.last_connect > issueT) || (b.last_out && b.last_out > issueT));
+    var issue = b.last_issue ? '<div class="issue">' + (issueT ? '<span class="tag ' + (fixed ? "fixed" : "open") + '">' + clock(issueT) + (fixed ? " · 之後已恢復正常" : " · 尚未看到恢復") + '</span>' : "") +
+      esc(b.last_issue.replace(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d+\s*/, "")) + '</div>' : "";
+    var name = b.name || b.label || b.id;
+    var user = b.username ? '<a href="https://t.me/' + encodeURIComponent(b.username) + '" target="_blank" rel="noopener">@' + esc(b.username) + '</a>' : '<span class="muted">' + esc(b.token_error || "讀不到帳號") + '</span>';
+    return '<article class="card ' + h + '">' +
+      '<div class="card-h"><span class="dot ' + h + '"></span><div><b>' + esc(name) + '</b>' + user + '</div><span class="badge">' + b.host + ' · ' + esc(b.id) + '</span></div>' +
+      '<dl>' +
+        '<dt>程式</dt><dd>' + (STATE_TXT[b.state] || esc(b.state)) + (running && started ? " · 已運行 " + dur(Date.now() / 1000 - started) : "") + (b.restarts ? " · 重啟過 " + b.restarts + " 次" : "") + '</dd>' +
+        '<dt>Telegram</dt><dd>' + (TG_TXT[b.tg_state] || esc(b.tg_state || "—")) + (b.tg_error ? "（" + esc(b.tg_error) + "）" : "") + '</dd>' +
+        '<dt>最近收到</dt><dd>' + ago(b.last_in) + (b.last_out ? " · 最近回覆 " + ago(b.last_out) : "") + '</dd>' +
+        '<dt>最近 1 小時</dt><dd>錯誤 ' + (b.err_1h || 0) + ' · 警告 ' + (b.warn_1h || 0) + '</dd>' +
+      '</dl>' + issue +
+      '<div class="actions">' +
+        '<button class="btn" data-log="' + esc(b.id) + '" type="button">📄 紀錄</button>' +
+        (running
+          ? '<button class="btn" data-act="restart" data-bot="' + esc(b.id) + '" type="button"' + (busy ? " disabled" : "") + '>' + (busy === "restart" ? "重新啟動中…" : "↻ 重新啟動") + '</button>' +
+            '<button class="btn danger" data-act="stop" data-bot="' + esc(b.id) + '" type="button"' + (busy ? " disabled" : "") + '>' + (busy === "stop" ? "停止中…" : "■ 停止") + '</button>'
+          : '<button class="btn primary" data-act="start" data-bot="' + esc(b.id) + '" type="button"' + (busy ? " disabled" : "") + '>' + (busy === "start" ? "啟動中…" : "▶ 啟動") + '</button>') +
+      '</div></article>';
+  }
+
+  async function act(bot, action) {
+    var b = (state.data.bots || []).find(function (x) { return x.id === bot; }) || {};
+    var name = b.name || bot;
+    var txt = { restart: "重新啟動", stop: "停止", start: "啟動" }[action];
+    var warnTxt = action === "stop" ? "\n\n停止後這個機器人不會回訊息，直到你按「啟動」。" : action === "restart" ? "\n\n大約 10～30 秒內不會回訊息。" : "";
+    if (!confirm("確定要" + txt + "「" + name + "」嗎？" + warnTxt)) return;
+    state.busy[bot] = action; render();
+    try {
+      await Account.api("/c36/bots/action", { method: "POST", body: { bot: bot, action: action }, timeout: 70000 });
+      Account.toast("已" + txt + "：" + name);
+    } catch (e) { alert(txt + "失敗：" + e.message); }
+    delete state.busy[bot];
+    setTimeout(function () { load(true); }, action === "stop" ? 1500 : 6000);
+    render();
+  }
+
+  var dlg = document.getElementById("dlg"), body = document.getElementById("dlg-body"), onlyBad = document.getElementById("only-bad");
+  function paintLog() {
+    var lines = state.logLines.filter(function (l) { return !onlyBad.checked || / (WARNING|ERROR|CRITICAL) /.test(l); });
+    body.innerHTML = lines.length ? lines.map(function (l) {
+      var c = / (ERROR|CRITICAL) /.test(l) ? "e" : / WARNING /.test(l) ? "w" : "";
+      return c ? '<span class="' + c + '">' + esc(l) + '</span>' : esc(l);
+    }).join("\n") : "（沒有符合的紀錄）";
+    body.scrollTop = body.scrollHeight;
+  }
+  async function openLog(bot) {
+    state.logBot = bot;
+    var b = (state.data.bots || []).find(function (x) { return x.id === bot; }) || {};
+    document.getElementById("dlg-title").textContent = "📄 " + (b.name || bot) + " · 最近 300 行紀錄（金鑰已遮掉）";
+    body.textContent = "讀取中…"; dlg.classList.add("on");
+    try { state.logLines = (await Account.api("/c36/bots/logs?bot=" + encodeURIComponent(bot) + "&n=300", { timeout: 40000 })).lines || []; paintLog(); }
+    catch (e) { body.textContent = "讀取失敗：" + e.message; }
+  }
+  document.getElementById("dlg-close").onclick = function () { dlg.classList.remove("on"); };
+  document.getElementById("dlg-reload").onclick = function () { openLog(state.logBot); };
+  document.getElementById("dlg-copy").onclick = function () { navigator.clipboard.writeText(body.textContent).then(function () { Account.toast("已複製"); }); };
+  onlyBad.onchange = paintLog;
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.classList.remove("on"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") dlg.classList.remove("on"); });
+
+  view.addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.filter) { state.filter = t.dataset.filter; render(); }
+    else if (t.dataset.act) act(t.dataset.bot, t.dataset.act);
+    else if (t.dataset.log) openLog(t.dataset.log);
+    else if (t.id === "refresh") { t.disabled = true; t.textContent = "更新中…"; load(true); }
+  });
+  view.addEventListener("change", function (e) {
+    if (e.target.id !== "auto") return;
+    clearInterval(state.timer); state.timer = null;
+    if (e.target.checked) state.timer = setInterval(function () { if (!document.hidden) load(true); }, 30000);
+  });
+
+  // 登入狀態改變（登入／登出）時重新讀取
+  var lastTok = null;
+  setInterval(function () { var a = window.Account && Account.auth(), t = a ? a.token : ""; if (t !== lastTok) { var first = lastTok === null; lastTok = t; if (!first && window.Account) Account.refresh(); load(); } }, 800);
+  state.timer = setInterval(function () { if (!document.hidden && state.data) load(true); }, 30000);
+})();
+</script>
+</body>
+</html>
